@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "OS Lab | Operating Systems Lab, Daejin University",
+    "description": "The Operating Systems Lab at Daejin University. We build servers, run them, and keep them secure.",
+    "professor": "Advisor",
+    "research": "Research",
+    "members": "Members"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "OS Lab home",
+    "research": "Research",
+    "members": "Members",
+    "professor": "Advisor",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "home": {
+    "title": "We build servers, run them, and keep them secure",
+    "lead": "OS Lab is the operating systems lab at Daejin University. We learn by building everything ourselves, from the hardware and its security to the services on top.",
+    "ctaResearch": "See our research",
+    "ctaMembers": "Meet the members",
+    "activitiesTitle": "Three ways we learn on real equipment",
+    "activities": {
+      "server": {
+        "title": "Server practice",
+        "body": "We take real servers apart and put them back together to learn how the hardware works, then operate them on professional network equipment."
+      },
+      "security": {
+        "title": "Security management",
+        "body": "From access control and encryption to intrusion detection and firewalls, we rehearse attack scenarios in virtual environments and practise responding to them."
+      },
+      "personal": {
+        "title": "Personal practice",
+        "body": "Everyone gets their own setup with a practice PC and lab servers. On shared servers we run projects together and give each other feedback."
+      }
+    },
+    "projectsTitle": "Things we made for ourselves",
+    "projectsLead": "When the lab needs something, we design and build it.",
+    "projectsAll": "See all research",
+    "lifeTitle": "Together outside the lab, too",
+    "life": {
+      "retreat": "Lab retreat",
+      "joint-retreat": "Joint lab retreat",
+      "teachers-day": "Teachers' Day",
+      "exam-period": "Exam period"
+    },
+    "contactTitle": "Curious about the lab?",
+    "contactBody": "Visit us at A9-4131, Science and Engineering Building, or send us an email."
+  },
+  "demo": {
+    "title": "How one card proves who you are",
+    "lead": "OSLabID is the smart card our members carry. It uses AES-128 to prove it is genuine without ever sending its secret key. Tap the card to watch it happen.",
+    "tap": "Tap the card",
+    "again": "Tap again",
+    "running": "Authenticating",
+    "cardName": "Name",
+    "cardGuest": "Visitor",
+    "cardPlace": "Room",
+    "cardPlaceValue": "A9-4131",
+    "reader": "Reader",
+    "card": "Card",
+    "step1": "Creates a random challenge and sends it to the card",
+    "step2": "Encrypts the challenge with the secret key inside the card",
+    "step3": "Returns the encrypted response to the reader",
+    "step4": "Compares it with its own result from the same key",
+    "match": "Match, authenticated",
+    "keyStays": "The secret key never leaves the card",
+    "note": "This demo runs real AES-128 in your browser. It does not use the keys of actual lab cards.",
+    "more": "Read about OSLabID"
+  },
+  "research": {
+    "title": "Research",
+    "lead": "From smart cards and sign-in to a wall pad and server tools: projects designed and built in the lab.",
+    "back": "Research",
+    "repo": "View on GitHub",
+    "campusDocs": "API docs (campus network only)",
+    "next": "Next project"
+  },
+  "members": {
+    "title": "Members",
+    "lead": "Networks, security, web, data. Different interests, same rack.",
+    "interests": "Interests",
+    "github": "{name} on GitHub",
+    "email": "Email {name}"
+  },
+  "professor": {
+    "title": "Advisor",
+    "major": "Major",
+    "areas": "Research areas",
+    "societies": "Societies",
+    "education": "Education",
+    "office": "Office",
+    "email": "Email",
+    "sections": "Record sections"
+  },
+  "footer": {
+    "affiliation": "Operating Systems Lab, Daejin University",
+    "address": "A9-4131, Science and Engineering Building, Daejin University",
+    "contact": "Contact",
+    "membersOnly": "Members only",
+    "intranet": "Intranet",
+    "attendance": "Attendance",
+    "printing": "Online printing",
+    "computing": "Computing cloud",
+    "cloud": "Cloud",
+    "aiChat": "AI chat"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address has changed or the page does not exist.",
+    "home": "Go to home"
+  }
+}

@@ -1,21 +1,37 @@
 {
-  "name": "os_home",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "name": "os-lab-homepage",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "윈도우에서 파일 구조를 tree 로 출력하고 싶을때",
+  "scripts": {
+    "dev": "next dev -p 9000",
+    "build": "next build",
+    "start": "next start -p 9000",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
   "dependencies": {
-    "body-parser": "^1.20.2",
-    "cookie-parser": "^1.4.7",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2"
+    "lucide-react": "^1.96.0",
+    "mermaid": "^13.0.0",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "wanted-sans": "^1.0.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.4"
+    "@biomejs/biome": "^2.6.12",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
   }
 }

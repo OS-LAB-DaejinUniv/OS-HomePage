@@ -1,0 +1,752 @@
+{
+  "name": {
+    "ko": "이시진",
+    "en": "Sijin Lee"
+  },
+  "role": {
+    "ko": "학부장, 지도교수",
+    "en": "Professor, Head of School"
+  },
+  "phone": "031-539-1966",
+  "email": "sjlee@daejin.ac.kr",
+  "major": {
+    "ko": "[컴퓨터공학전공] 분산 및 운영체제",
+    "en": "[Computer Engineering] Distributed & Operating Systems"
+  },
+  "societies": {
+    "ko": "한국정보처리학회, 한국인터넷정보학회",
+    "en": "Korea Information Processing Society, Korean Society For Internet Information"
+  },
+  "areas": {
+    "ko": "클라우드 컴퓨팅, 산업 보안, 빅데이터 분석 및 처리, 분산 시스템 등",
+    "en": "Cloud Computing, Industrial Security, Big Data Analysis & Processing, Distributed Systems"
+  },
+  "education": {
+    "ko": [
+      "박사: 중앙대학교, 운영체제 전공, 1997",
+      "석사: 중앙대학교, 시스템소프트웨어 전공, 1992",
+      "학사: 중앙대학교, 시스템소프트웨어 전공, 1990"
+    ],
+    "en": [
+      "Ph.D: Chung-Ang University, Operating Systems, 1997",
+      "M.S.: Chung-Ang University, System Software, 1992",
+      "B.S.: Chung-Ang University, System Software, 1990"
+    ]
+  },
+  "sections": [
+    {
+      "id": "career",
+      "title": {
+        "ko": "경력사항",
+        "en": "Career Experience"
+      },
+      "items": [
+        {
+          "date": "1995.03–1997.02",
+          "title": {
+            "ko": "창원대학교 자연과학대학 전자계산학과",
+            "en": "Changwon National University, Computer Science Department"
+          },
+          "detail": {
+            "ko": "시간강사",
+            "en": "Lecturer"
+          }
+        },
+        {
+          "date": "1994.09–1997.02",
+          "title": {
+            "ko": "중앙대학교 공과대학",
+            "en": "Chung-Ang University, College of Engineering"
+          },
+          "detail": {
+            "ko": "시간강사",
+            "en": "Lecturer"
+          }
+        },
+        {
+          "date": "1993.08–1995.12",
+          "title": {
+            "ko": "중앙대학교 산업교육원 전문과정",
+            "en": "Chung-Ang University, Industrial Education Center"
+          },
+          "detail": {
+            "ko": "시간강사",
+            "en": "Lecturer"
+          }
+        },
+        {
+          "date": "1992.09–1993.08",
+          "title": {
+            "ko": "중앙대학교 전산센터",
+            "en": "Chung-Ang University, Computing Center"
+          },
+          "detail": {
+            "ko": "교육조교",
+            "en": "Teaching Assistant"
+          }
+        },
+        {
+          "date": "1992.09–1993.02",
+          "title": {
+            "ko": "중앙대학교 공과대학",
+            "en": "Chung-Ang University, College of Engineering"
+          },
+          "detail": {
+            "ko": "시간강사",
+            "en": "Lecturer"
+          }
+        },
+        {
+          "date": "1990.12–1991.07",
+          "title": {
+            "ko": "한국전자통신연구소 프로세서구조연구실",
+            "en": "Korea Electronics and Telecommunications Research Institute, Processor Architecture Lab"
+          },
+          "detail": {
+            "ko": "위촉연구원",
+            "en": "Research Fellow"
+          }
+        },
+        {
+          "date": "1990.09–1992.02",
+          "title": {
+            "ko": "중앙대학교 공과대학",
+            "en": "Chung-Ang University, College of Engineering"
+          },
+          "detail": {
+            "ko": "연구조교",
+            "en": "Research Assistant"
+          }
+        },
+        {
+          "date": "1990.09–1991.02",
+          "title": {
+            "ko": "한국전자통신연구소(ETRI) 프로세서구조 연구실",
+            "en": "Korea Electronics and Telecommunications Research Institute (ETRI), Processor Architecture Lab"
+          },
+          "detail": {
+            "ko": "위촉연구원",
+            "en": "Research Fellow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "publications",
+      "title": {
+        "ko": "논문",
+        "en": "Publications"
+      },
+      "items": [
+        {
+          "date": "2015.08",
+          "title": {
+            "ko": "Learning concept sequencing through semantic-based syllabus design and integration",
+            "en": "Learning concept sequencing through semantic-based syllabus design and integration"
+          },
+          "detail": {
+            "ko": "Indian Journal of Science and Technology, SCOPUS, 공동연구(참여)",
+            "en": "Indian Journal of Science and Technology, SCOPUS, Co-researcher"
+          }
+        },
+        {
+          "date": "2014.03",
+          "title": {
+            "ko": "조직 프로세스 분석을 통한 경량형 산업보안 관리수준 측정모형 설계",
+            "en": "Design of a lightweight industrial security management level measurement model through organizational process analysis"
+          },
+          "detail": {
+            "ko": "한국IT서비스학회지, 공동연구(제1저자)",
+            "en": "Journal of Korea IT Service Society, Co-researcher (First Author)"
+          }
+        },
+        {
+          "date": "2009.06",
+          "title": {
+            "ko": "내부정보유출 방지를 위한 데이터베이스 보안 솔루션 보안성 평가",
+            "en": "Security evaluation of database security solutions for preventing internal information leakage"
+          },
+          "detail": {
+            "ko": "한국정보기술학회논문지, 공동연구(참여)",
+            "en": "Journal of Korea Information Technology Society, Co-researcher"
+          }
+        },
+        {
+          "date": "2008.05",
+          "title": {
+            "ko": "오픈소스 소프트웨어 특성을 고려한 소프트웨어 평가모델",
+            "en": "Software evaluation model considering open source software characteristics"
+          },
+          "detail": {
+            "ko": "한국인터넷정보학회 2008 춘계학술발표대회",
+            "en": "Korean Society for Internet Information 2008 Spring Conference"
+          }
+        },
+        {
+          "date": "2007.12",
+          "title": {
+            "ko": "게임 서비스 침해유형에 따른 기술적 대응방안 연구",
+            "en": "Research on technical countermeasures according to types of game service infringement"
+          },
+          "detail": {
+            "ko": "Information Systems Review",
+            "en": "Information Systems Review"
+          }
+        },
+        {
+          "date": "2007.12",
+          "title": {
+            "ko": "임베디드 시스템에서 필획기반 다국어 입력 시스템",
+            "en": "Stroke-based multilingual input system in embedded systems"
+          },
+          "detail": {
+            "ko": "인터넷정보학회논문지",
+            "en": "Journal of Korean Society for Internet Information"
+          }
+        },
+        {
+          "date": "2007.11",
+          "title": {
+            "ko": "개선된 개인정보 입력보호기술 개발에 관한 연구",
+            "en": "Research on development of improved personal information input protection technology"
+          },
+          "detail": {
+            "ko": "한국경영공학회지",
+            "en": "Journal of Korean Management Engineering Society"
+          }
+        },
+        {
+          "date": "2007.10",
+          "title": {
+            "ko": "The Research of Keyboard Security for u Trading",
+            "en": "The Research of Keyboard Security for u Trading"
+          },
+          "detail": {
+            "ko": "2007 International Conference on Intelligent Pervasive Computing",
+            "en": "2007 International Conference on Intelligent Pervasive Computing"
+          }
+        },
+        {
+          "date": "2007.06",
+          "title": {
+            "ko": "Linux에서의 통합형 멀티미디어 플레이어 설계 및 구현",
+            "en": "Design and implementation of integrated multimedia player in Linux"
+          },
+          "detail": {
+            "ko": "2007 춘계학술발표대회 논문집",
+            "en": "Proceedings of the 2007 Spring Conference"
+          }
+        },
+        {
+          "date": "2004.02",
+          "title": {
+            "ko": "유비쿼터스컴퓨팅:비즈니스모델과전망",
+            "en": "Ubiquitous Computing: Business models and prospects"
+          },
+          "detail": {
+            "ko": "국제통상논총",
+            "en": "International Trade Review"
+          }
+        },
+        {
+          "date": "2002.11",
+          "title": {
+            "ko": "다중 Gigabit Server NICs에서 동적 검출주기를 적용한 결함 허용 메커니즘",
+            "en": "Fault tolerance mechanism applying dynamic detection cycle in multiple Gigabit Server NICs"
+          },
+          "detail": {
+            "ko": "한국인터넷정보학회논문지",
+            "en": "Journal of Korean Society for Internet Information"
+          }
+        },
+        {
+          "date": "2002.02",
+          "title": {
+            "ko": "국내외 CRM 서비스 시장의 현황분석 및 전망",
+            "en": "Analysis and prospects of domestic and foreign CRM service market"
+          },
+          "detail": {
+            "ko": "국제통상논총",
+            "en": "International Trade Review"
+          }
+        },
+        {
+          "date": "2001.02",
+          "title": {
+            "ko": "인터넷 쇼핑몰의 최근동향과 발전방안",
+            "en": "Recent trends and development plans of Internet shopping malls"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "1999.03",
+          "title": {
+            "ko": "인터넷상의 전자상거래 개관",
+            "en": "Overview of electronic commerce on the Internet"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "1999.02",
+          "title": {
+            "ko": "A Qos-oriented Intramedia Synchronization Using Buffer",
+            "en": "A Qos-oriented Intramedia Synchronization Using Buffer"
+          },
+          "detail": {
+            "ko": "IASTED 주최 AI'99",
+            "en": "IASTED AI'99"
+          }
+        },
+        {
+          "date": "1998.12",
+          "title": {
+            "ko": "OLE기반 멀티미디어 전자 메일 시스템",
+            "en": "OLE-based multimedia email system"
+          },
+          "detail": {
+            "ko": "정보통신논문집",
+            "en": "Journal of Information and Communication"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grants",
+      "title": {
+        "ko": "연구비수혜",
+        "en": "Research Grants"
+      },
+      "items": [
+        {
+          "date": "2016.02",
+          "title": {
+            "ko": "개인간 저작물 유통을 위한 라이선스 이력추적 및 이용현황 분석 기술",
+            "en": "License history tracking and usage analysis technology for distribution of works between individuals"
+          },
+          "detail": {
+            "ko": "한국저작권위원회, 공동연구원",
+            "en": "Korea Copyright Commission, Co-researcher"
+          }
+        },
+        {
+          "date": "2014.06",
+          "title": {
+            "ko": "개인간 저작물 유통을 위한 라이선스 이력추적 및 이용현황 분석 기술",
+            "en": "License history tracking and usage analysis technology for distribution of works between individuals"
+          },
+          "detail": {
+            "ko": "한국저작권위원회, 공동연구원",
+            "en": "Korea Copyright Commission, Co-researcher"
+          }
+        },
+        {
+          "date": "2001.12",
+          "title": {
+            "ko": "회사 홈페이지 구축 및 관련사항 컨설팅-(주)서원",
+            "en": "Company homepage construction and related consulting - Seowon Co., Ltd."
+          },
+          "detail": {
+            "ko": "기술지도대학사무국",
+            "en": "Technology Guidance University Office"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "title": {
+        "ko": "학술활동",
+        "en": "Academic Activities"
+      },
+      "items": [
+        {
+          "date": "2012.06",
+          "title": {
+            "ko": "Hadoop을 이용한 트위터 메시지 분석 시스템 설계",
+            "en": "Design of Twitter message analysis system using Hadoop"
+          },
+          "detail": {
+            "ko": "2012년도 한국인터넷정보학회 하계학술발표대회, 공동(교신)",
+            "en": "2012 Korean Society for Internet Information Summer Conference, Co-researcher (Corresponding author)"
+          }
+        },
+        {
+          "date": "2011.06",
+          "title": {
+            "ko": "내부자 보안사고에 기반한 맞춤식 내부자보안 모델 연구",
+            "en": "Research on customized insider security model based on insider security incidents"
+          },
+          "detail": {
+            "ko": "2011년도 한국인터넷정보학회 하계학술발표대회, 단독",
+            "en": "2011 Korean Society for Internet Information Summer Conference, Individual"
+          }
+        },
+        {
+          "date": "2010.10",
+          "title": {
+            "ko": "내부자 위협에서의 비형식적 보안요소에 관한 고찰",
+            "en": "A study on informal security elements in insider threats"
+          },
+          "detail": {
+            "ko": "2010년도 정기총회 및 추계학술발표대회, 단독",
+            "en": "2010 General Assembly and Autumn Conference, Individual"
+          }
+        },
+        {
+          "date": "2010.06",
+          "title": {
+            "ko": "내부자 위협을 고려한 정보보호 대책 요구사항 분석 연구",
+            "en": "Research on analysis of information protection countermeasure requirements considering insider threats"
+          },
+          "detail": {
+            "ko": "2010년도 한국인터넷정보학회 학술대회, 단독",
+            "en": "2010 Korean Society for Internet Information Conference, Individual"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "title": {
+        "ko": "연구보고서",
+        "en": "Research Reports"
+      },
+      "items": [
+        {
+          "date": "2006.08",
+          "title": {
+            "ko": "2008학년도 대입전형 변화에 따른 세부 전형방법 연구",
+            "en": "Research on detailed selection methods according to changes in college admission selection for 2008"
+          },
+          "detail": {
+            "ko": "대진대 교무처 입학관리과, 공동",
+            "en": "Daejin University Academic Affairs Office, Admissions Management Department, Co-researcher"
+          }
+        },
+        {
+          "date": "2003.12",
+          "title": {
+            "ko": "컴퓨터공학과교육과정개편에관한연구",
+            "en": "Research on curriculum revision for computer engineering department"
+          },
+          "detail": {
+            "ko": "대진대학교컴퓨터공학과, 공동",
+            "en": "Daejin University Computer Engineering Department, Co-researcher"
+          }
+        },
+        {
+          "date": "2002.01",
+          "title": {
+            "ko": "전자상거래 확대에 따른 경기북부지역 기업의 정보인프라 수준평가 및 대응방안",
+            "en": "Assessment of information infrastructure level and countermeasures of companies in northern Gyeonggi area due to expansion of e-commerce"
+          },
+          "detail": {
+            "ko": "공동",
+            "en": "Co-researcher"
+          }
+        },
+        {
+          "date": "2001.12",
+          "title": {
+            "ko": "전문대학원 발전 및 특성화 방안 연구 보고서",
+            "en": "Research report on development and specialization plans for graduate schools"
+          },
+          "detail": {
+            "ko": "공동",
+            "en": "Co-researcher"
+          }
+        },
+        {
+          "date": "2001.09",
+          "title": {
+            "ko": "2001 교양교육분야 자체평가연구보고서",
+            "en": "2001 Self-evaluation research report for liberal arts education"
+          },
+          "detail": {
+            "ko": "공동",
+            "en": "Co-researcher"
+          }
+        },
+        {
+          "date": "2000.10",
+          "title": {
+            "ko": "전기전자정보통신공학분야자체평가연구보고서",
+            "en": "Self-evaluation research report for electrical, electronic, and information communication engineering fields"
+          },
+          "detail": {
+            "ko": "단독",
+            "en": "Individual"
+          }
+        },
+        {
+          "date": "1999.10",
+          "title": {
+            "ko": "대진대학교 장단기 발전 계획 수립 연구보고서",
+            "en": "Research report on establishing short and long-term development plans for Daejin University"
+          },
+          "detail": {
+            "ko": "대진대학교, 단독",
+            "en": "Daejin University, Individual"
+          }
+        },
+        {
+          "date": "1999.08",
+          "title": {
+            "ko": "연구소 활성화 방안",
+            "en": "Measures to revitalize research institutes"
+          },
+          "detail": {
+            "ko": "대진대학교, 단독",
+            "en": "Daejin University, Individual"
+          }
+        }
+      ]
+    },
+    {
+      "id": "books",
+      "title": {
+        "ko": "저서",
+        "en": "Books"
+      },
+      "items": [
+        {
+          "date": "2015.08",
+          "title": {
+            "ko": "(실무능력 향상) 엑셀&파워포인트 2013",
+            "en": "(Practical Skills Improvement) Excel & PowerPoint 2013"
+          },
+          "detail": {
+            "ko": "단독",
+            "en": "Individual"
+          }
+        },
+        {
+          "date": "2012.03",
+          "title": {
+            "ko": "(유티즌을 위한) SNS와 인터넷활용 지침서",
+            "en": "(For Utizens) SNS and Internet Usage Guidelines"
+          },
+          "detail": {
+            "ko": "공동",
+            "en": "Co-author"
+          }
+        },
+        {
+          "date": "2012.03",
+          "title": {
+            "ko": "엑셀 & 파워포인트 기초 및 활용",
+            "en": "Excel & PowerPoint Basics and Applications"
+          },
+          "detail": {
+            "ko": "공동(책임)",
+            "en": "Co-author (Lead)"
+          }
+        },
+        {
+          "date": "2012.03",
+          "title": {
+            "ko": "(쉽게 배우는) 디지털 콘텐츠 제작 입문",
+            "en": "(Easy Learning) Introduction to Digital Content Creation"
+          },
+          "detail": {
+            "ko": "공동",
+            "en": "Co-author"
+          }
+        },
+        {
+          "date": "2012.03",
+          "title": {
+            "ko": "컴퓨터 문서작성 완벽가이드",
+            "en": "Complete Guide to Computer Document Creation"
+          },
+          "detail": {
+            "ko": "공동",
+            "en": "Co-author"
+          }
+        },
+        {
+          "date": "2008.01",
+          "title": {
+            "ko": "UCC 시대의 디지털 멀티미디어",
+            "en": "Digital Multimedia in the UCC Era"
+          },
+          "detail": {
+            "ko": "도서출판 그린",
+            "en": "Green Publishing"
+          }
+        },
+        {
+          "date": "2008.01",
+          "title": {
+            "ko": "비지니스 데이터 활용과 프리젠테이션",
+            "en": "Business Data Utilization and Presentation"
+          },
+          "detail": {
+            "ko": "도서출판 그린",
+            "en": "Green Publishing"
+          }
+        },
+        {
+          "date": "2007.08",
+          "title": {
+            "ko": "실용 문서편집기",
+            "en": "Practical Document Editor"
+          },
+          "detail": {
+            "ko": "도서출판 그린",
+            "en": "Green Publishing"
+          }
+        },
+        {
+          "date": "2007.08",
+          "title": {
+            "ko": "컴퓨터 시스템 개론",
+            "en": "Introduction to Computer Systems"
+          },
+          "detail": {
+            "ko": "도서출판 그린",
+            "en": "Green Publishing"
+          }
+        },
+        {
+          "date": "2007.08",
+          "title": {
+            "ko": "유티즌을 위한 인터넷 활용",
+            "en": "Internet Utilization for Utizens"
+          },
+          "detail": {
+            "ko": "도서출판 그린",
+            "en": "Green Publishing"
+          }
+        },
+        {
+          "date": "2004.03",
+          "title": {
+            "ko": "워드 프로세스 실무",
+            "en": "Word Process Practice"
+          },
+          "detail": {
+            "ko": "기한재",
+            "en": "Gihan Publishing"
+          }
+        },
+        {
+          "date": "2004.03",
+          "title": {
+            "ko": "(엑셀과 파워포인트)오피스 실무",
+            "en": "(Excel and PowerPoint) Office Practice"
+          },
+          "detail": {
+            "ko": "기한재",
+            "en": "Gihan Publishing"
+          }
+        },
+        {
+          "date": "2004.03",
+          "title": {
+            "ko": "멀티미디어 이해와 활용",
+            "en": "Understanding and Utilizing Multimedia"
+          },
+          "detail": {
+            "ko": "기한재",
+            "en": "Gihan Publishing"
+          }
+        },
+        {
+          "date": "2004.03",
+          "title": {
+            "ko": "컴퓨터기초와 활용",
+            "en": "Computer Basics and Utilization"
+          },
+          "detail": {
+            "ko": "기한재",
+            "en": "Gihan Publishing"
+          }
+        },
+        {
+          "date": "2004.03",
+          "title": {
+            "ko": "인터넷 정보과학",
+            "en": "Internet Information Science"
+          },
+          "detail": {
+            "ko": "기한재",
+            "en": "Gihan Publishing"
+          }
+        },
+        {
+          "date": "2002.09",
+          "title": {
+            "ko": "운영체제",
+            "en": "Operating Systems"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "2000.03",
+          "title": {
+            "ko": "정보화사회를 위한 컴퓨터활용",
+            "en": "Computer Utilization for Information Society"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "1999.08",
+          "title": {
+            "ko": "컴퓨터와 정보화사회",
+            "en": "Computers and Information Society"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "1999.01",
+          "title": {
+            "ko": "컴퓨터와 정보화사회",
+            "en": "Computers and Information Society"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "1999.01",
+          "title": {
+            "ko": "인터넷과 PC통신",
+            "en": "Internet and PC Communication"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        },
+        {
+          "date": "1998.03",
+          "title": {
+            "ko": "컴퓨터와 정보통신",
+            "en": "Computers and Information Communication"
+          },
+          "detail": {
+            "ko": "",
+            "en": ""
+          }
+        }
+      ]
+    }
+  ]
+}
