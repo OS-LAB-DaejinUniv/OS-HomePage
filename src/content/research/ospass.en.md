@@ -4,12 +4,12 @@ OSPass is an authentication service we are building so members can sign in to la
 
 ## Development status
 
-| Component | Status |
-| --- | --- |
-| Card authentication, token issue and refresh, profile lookup | Built |
-| API to register services and redirect addresses | Built |
-| API to register ID cards | Built |
-| Security hardening and integration with real services | To do |
+| Component                                                    | Status |
+| ------------------------------------------------------------ | ------ |
+| Card authentication, token issue and refresh, profile lookup | Built  |
+| API to register services and redirect addresses              | Built  |
+| API to register ID cards                                     | Built  |
+| Security hardening and integration with real services        | To do  |
 
 ## Sign-in flow
 
