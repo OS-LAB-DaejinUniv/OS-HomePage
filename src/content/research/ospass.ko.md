@@ -14,11 +14,12 @@ OSPass는 OAuth 2.0 표준을 준수하는 온라인 부원 인증 서비스로,
 
 OSPass는 다음과 같은 최신 기술을 활용하여 개발되었습니다:
 
-- **백엔드**: Node.js, Express
-- **데이터베이스**: MongoDB
+- **백엔드**: FastAPI, Redis
+- **프론트엔드**: Vite, Flutter 앱
+- **데이터베이스**: PostgreSQL
 - **인증**: JWT(JSON Web Tokens), OAuth 2.0
 - **암호화**: AES-256, RSA
-- **스마트카드 인터페이스**: PC/SC API
+- **스마트카드**: Java Card, Arduino UNO(HSM 역할)
 
 ## 구현 아키텍처
 

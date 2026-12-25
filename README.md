@@ -21,7 +21,7 @@ npm run build
 x86_64와 ARM64에서 같은 Dockerfile을 씁니다. 서버의 CPU에 맞춰 해당 서버에서 빌드하세요.
 
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://os-lab.dev -t os-lab-homepage .
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://os.daejin.ac.kr -t os-lab-homepage .
 docker run -d --name os-lab-homepage --restart unless-stopped -p 9000:9000 os-lab-homepage
 ```
 

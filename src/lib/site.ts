@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getPathname } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://os-lab.dev";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://os.daejin.ac.kr";
 
 export const contact = {
   email: "admin@os-lab.dev",

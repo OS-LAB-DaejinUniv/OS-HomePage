@@ -22,29 +22,19 @@
     "lead": "OS Lab is the operating systems lab at Daejin University. We learn by building everything ourselves, from the hardware and its security to the services on top.",
     "ctaResearch": "See our research",
     "ctaMembers": "Meet the members",
-    "photos": {
-      "servers": "Dell PowerEdge servers in a rack with bundled cables",
-      "teamwork": "Members working on laptops around a table in the lab",
-      "rack": "The lab's server rack with switches and patch panels",
-      "award": "Members holding the grand prize board from the campus startup competition",
-      "desk": "A member working in front of two monitors"
-    },
     "activitiesTitle": "Three ways we learn on real equipment",
     "activities": {
       "server": {
         "title": "Server practice",
-        "body": "We take real servers apart and put them back together to learn how the hardware works, then operate them on professional network equipment.",
-        "alt": "Inside of an open server rack"
+        "body": "We take real servers apart and put them back together to learn how the hardware works, then operate them on professional network equipment."
       },
       "security": {
         "title": "Security management",
-        "body": "From access control and encryption to intrusion detection and firewalls, we rehearse attack scenarios in virtual environments and practise responding to them.",
-        "alt": "Sample terminal output listing firewall rules"
+        "body": "From access control and encryption to intrusion detection and firewalls, we rehearse attack scenarios in virtual environments and practise responding to them."
       },
       "personal": {
         "title": "Personal practice",
-        "body": "Everyone gets their own setup with a practice PC and lab servers. On shared servers we run projects together and give each other feedback.",
-        "alt": "A practice PC next to the server rack"
+        "body": "Everyone gets their own setup with a practice PC and lab servers. On shared servers we run projects together and give each other feedback."
       }
     },
     "projectsTitle": "Things we made for ourselves",

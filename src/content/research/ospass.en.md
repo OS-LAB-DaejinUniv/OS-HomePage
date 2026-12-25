@@ -14,11 +14,12 @@ OSPass is an online authentication service for lab members that complies with OA
 
 OSPass is developed using the following modern technologies:
 
-- **Backend**: Node.js, Express
-- **Database**: MongoDB
+- **Backend**: FastAPI, Redis
+- **Frontend**: Vite, Flutter app
+- **Database**: PostgreSQL
 - **Authentication**: JWT (JSON Web Tokens), OAuth 2.0
 - **Encryption**: AES-256, RSA
-- **Smart Card Interface**: PC/SC API
+- **Smart Card**: Java Card, Arduino UNO (acting as an HSM)
 
 ## Implementation Architecture
 
