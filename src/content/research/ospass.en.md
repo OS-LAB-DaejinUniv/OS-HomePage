@@ -18,7 +18,7 @@ OSPass is developed using the following modern technologies:
 - **Frontend**: Vite, Flutter app
 - **Database**: PostgreSQL
 - **Authentication**: JWT (JSON Web Tokens), OAuth 2.0
-- **Encryption**: AES-256, RSA
+- **Encryption**: AES-128
 - **Smart Card**: Java Card, Arduino UNO (acting as an HSM)
 
 ## Implementation Architecture

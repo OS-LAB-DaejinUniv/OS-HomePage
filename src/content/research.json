@@ -1,5 +1,24 @@
 [
   {
+    "slug": "smartlab",
+    "date": "2024-05-17",
+    "name": {
+      "ko": "SmartLab",
+      "en": "SmartLab"
+    },
+    "tagline": {
+      "ko": "카드 한 장으로 출퇴근하는 연구실 월패드",
+      "en": "A lab wall pad you check in to with a card"
+    },
+    "summary": {
+      "ko": "연구실 입구의 월패드에 ID 카드를 대면 출퇴근이 기록되고 재실 현황이 바뀝니다. 월패드 화면과 서버, 카드 판독기, 스마트카드, 전용 앱까지 직접 만들었습니다.",
+      "en": "Tap an ID card on the wall pad outside the lab to check in or out and update who is in. We built the screen, the server, the card reader, the smart card and the companion app."
+    },
+    "link": "https://github.com/OS-LAB-DaejinUniv/Smart-Lab",
+    "featured": true,
+    "draft": false
+  },
+  {
     "slug": "oslabid",
     "date": "2023-01-01",
     "name": {
@@ -15,24 +34,7 @@
       "en": "A smart card designed for both online and offline authentication of OS Lab members. It improves upon traditional methods by implementing an encrypted authentication logic."
     },
     "link": "https://github.com/OS-LAB-DaejinUniv/Smart-Lab/blob/main/smartcard/README.md",
-    "draft": false
-  },
-  {
-    "slug": "tinyfs",
-    "date": "2023-02-15",
-    "name": {
-      "ko": "TinyFS",
-      "en": "TinyFS"
-    },
-    "tagline": {
-      "ko": "로우 풋프린트 파일 시스템",
-      "en": "A Low Footprint Filesystem"
-    },
-    "summary": {
-      "ko": "임베디드 시스템의 적합성과 리눅스 호환성을 모두 갖춘 파일 시스템입니다. 낮은 메모리 사용량과 데이터 무결성 보장을 특징으로 합니다.",
-      "en": "A file system ensuring compatibility with both embedded systems and Linux. Features include low memory usage and data integrity assurance."
-    },
-    "link": null,
+    "featured": true,
     "draft": false
   },
   {
@@ -51,6 +53,102 @@
       "en": "An online authentication service that complies with OAuth 2.0 standards, allowing secure login without traditional username and password credentials."
     },
     "link": "https://github.com/OS-LAB-DaejinUniv/OSPass",
+    "featured": true,
+    "draft": false
+  },
+  {
+    "slug": "onecard",
+    "date": "2025-08-05",
+    "name": {
+      "ko": "OneCard",
+      "en": "OneCard"
+    },
+    "tagline": {
+      "ko": "회사 서비스에 ID 카드로 로그인하는 인증 시스템",
+      "en": "Sign in to company services with an ID card"
+    },
+    "summary": {
+      "ko": "OAuth 2.0으로 연동한 사내 서비스에 로그인할 때 휴대폰으로 알림을 보내고, ID 카드를 태그해 본인을 확인합니다. 구성원과 부서별 권한 관리, 접속 기록 대시보드를 함께 제공합니다.",
+      "en": "When someone signs in to a service connected over OAuth 2.0, OneCard notifies their phone and asks for an ID card tap. It also manages permissions by member and department and shows access logs on a dashboard."
+    },
+    "link": "https://github.com/OneCard-OSS/OneCard",
+    "featured": true,
+    "draft": false
+  },
+  {
+    "slug": "fingerprint-detector",
+    "date": "2025-12-12",
+    "name": {
+      "ko": "Fingerprint Detector",
+      "en": "Fingerprint Detector"
+    },
+    "tagline": {
+      "ko": "브라우저 지문과 IP를 분석하는 도구",
+      "en": "Browser fingerprint and IP analysis"
+    },
+    "summary": {
+      "ko": "브라우저가 남기는 고유한 흔적을 모아 얼마나 추적당하기 쉬운지 점수로 보여 주고, 접속한 IP의 VPN과 프록시 사용 여부를 확인합니다. 연구실 구성원의 개인 프로젝트입니다.",
+      "en": "Collects the traces a browser leaves behind, scores how easily it can be tracked, and checks whether an IP belongs to a VPN or proxy. A personal project by a lab member."
+    },
+    "link": "https://github.com/JJ-IM/fingerprint-detector",
+    "featured": false,
+    "draft": false
+  },
+  {
+    "slug": "server-monitoring",
+    "date": "2025-08-28",
+    "name": {
+      "ko": "ServerMonitoring",
+      "en": "ServerMonitoring"
+    },
+    "tagline": {
+      "ko": "서버 자원 사용량 알림",
+      "en": "Server resource alerts"
+    },
+    "summary": {
+      "ko": "서버의 CPU, 메모리, 디스크 사용률을 1분마다 확인하고 기준을 넘으면 웹훅으로 알립니다. 매일 아침 9시에는 상태 요약을 보냅니다.",
+      "en": "Checks CPU, memory and disk usage every minute and sends a webhook alert when a threshold is crossed, plus a status summary at 9 a.m. each day."
+    },
+    "link": "https://github.com/OS-LAB-DaejinUniv/ServerMonitoring",
+    "featured": false,
+    "draft": false
+  },
+  {
+    "slug": "os-diskinfo",
+    "date": "2024-08-21",
+    "name": {
+      "ko": "OS-DiskInfo",
+      "en": "OS-DiskInfo"
+    },
+    "tagline": {
+      "ko": "명령어 하나로 보는 디스크 정보",
+      "en": "Disk information in one command"
+    },
+    "summary": {
+      "ko": "디스크 종류와 연결 방식, 용량, 파일 시스템, 마운트 상태를 파티션마다 한 줄로 보여 주는 리눅스용 Bash 스크립트입니다.",
+      "en": "A Bash script for Linux that prints one line per partition with the disk type, interface, capacity, file system and mount status."
+    },
+    "link": "https://github.com/OS-LAB-DaejinUniv/OS-DiskInfo",
+    "featured": false,
+    "draft": false
+  },
+  {
+    "slug": "tinyfs",
+    "date": "2023-02-15",
+    "name": {
+      "ko": "TinyFS",
+      "en": "TinyFS"
+    },
+    "tagline": {
+      "ko": "로우 풋프린트 파일 시스템",
+      "en": "A Low Footprint Filesystem"
+    },
+    "summary": {
+      "ko": "임베디드 시스템의 적합성과 리눅스 호환성을 모두 갖춘 파일 시스템입니다. 낮은 메모리 사용량과 데이터 무결성 보장을 특징으로 합니다.",
+      "en": "A file system ensuring compatibility with both embedded systems and Linux. Features include low memory usage and data integrity assurance."
+    },
+    "link": null,
+    "featured": false,
     "draft": false
   },
   {
@@ -69,6 +167,7 @@
       "en": "A project aimed at implementing IoT services similar to smart homes within the lab. Provides monitoring of appliance statuses and remote control capabilities."
     },
     "link": "http://jay.oslab/smartlab",
+    "featured": false,
     "draft": false
   },
   {
@@ -87,6 +186,7 @@
       "en": "A syntax check test for Mermaid MD, supporting a wide range of syntax from simple to complex. This test allows verification of the Mermaid MD syntax for future posts."
     },
     "link": "https://github.com/mermaid-js/mermaid",
+    "featured": false,
     "draft": true
   }
 ]

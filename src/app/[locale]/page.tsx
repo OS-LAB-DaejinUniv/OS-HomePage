@@ -17,7 +17,7 @@ import { Dot } from "@/components/dot";
 import { ProjectList } from "@/components/project-list";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { projects } from "@/lib/research";
+import { featuredProjects } from "@/lib/research";
 import { alternatesFor, contact } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: Locale }> };
@@ -129,7 +129,7 @@ export default async function HomePage({ params }: Props) {
           </Link>
         </div>
         <div className="mt-10 md:mt-14">
-          <ProjectList projects={projects.slice(0, 4)} locale={locale} />
+          <ProjectList projects={featuredProjects} locale={locale} />
         </div>
       </section>
 

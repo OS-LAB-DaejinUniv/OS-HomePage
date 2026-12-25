@@ -73,7 +73,7 @@
   },
   "research": {
     "title": "Research",
-    "lead": "Smart cards, file systems, sign-in and room automation: projects designed and built in the lab.",
+    "lead": "From smart cards and sign-in to a wall pad and server tools: projects designed and built in the lab.",
     "back": "Research",
     "repo": "View on GitHub",
     "campusDocs": "API docs (campus network only)",
