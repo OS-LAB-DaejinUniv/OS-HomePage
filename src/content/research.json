@@ -38,25 +38,6 @@
     "draft": false
   },
   {
-    "slug": "ospass",
-    "date": "2023-03-10",
-    "name": {
-      "ko": "OSPass",
-      "en": "OSPass"
-    },
-    "tagline": {
-      "ko": "스마트카드를 통한 안전한 로그인 서비스",
-      "en": "Secure Sign-In Service via Smart Card"
-    },
-    "summary": {
-      "ko": "OAuth 2.0 표준을 준수하는 온라인 부원 인증 서비스로, 기존의 아이디와 비밀번호 없이도 안전하게 로그인이 가능합니다.",
-      "en": "An online authentication service that complies with OAuth 2.0 standards, allowing secure login without traditional username and password credentials."
-    },
-    "link": "https://github.com/OS-LAB-DaejinUniv/OSPass",
-    "featured": true,
-    "draft": false
-  },
-  {
     "slug": "onecard",
     "date": "2025-08-05",
     "name": {
@@ -73,6 +54,25 @@
     },
     "link": "https://github.com/OneCard-OSS/OneCard",
     "featured": true,
+    "draft": false
+  },
+  {
+    "slug": "ospass",
+    "date": "2023-03-10",
+    "name": {
+      "ko": "OSPass",
+      "en": "OSPass"
+    },
+    "tagline": {
+      "ko": "스마트카드 로그인 서비스 (개발 중)",
+      "en": "Smart card sign-in service (in development)"
+    },
+    "summary": {
+      "ko": "OAuth 2.0 방식으로 비밀번호 대신 ID 카드를 태그해 로그인하는 서비스입니다. 인증 서버의 핵심 기능까지 구현했으며, 실제 서비스에 쓰려면 보안과 연동 작업이 더 필요합니다.",
+      "en": "A sign-in service based on OAuth 2.0 that uses an ID card tap instead of a password. The core of the authentication server is built; security and integration work remains before real use."
+    },
+    "link": "https://github.com/OS-LAB-DaejinUniv/OSPass/tree/auth",
+    "featured": false,
     "draft": false
   },
   {

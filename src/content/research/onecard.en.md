@@ -1,6 +1,6 @@
 ## Introduction
 
-OneCard lets people sign in to a company's services with a single ID card. Lab members built it in August 2025 and released it as open source.
+OneCard lets people sign in to a company's services with a single ID card. Lab members built it in August 2025 and published the code on GitHub.
 
 ## Sign-in flow
 
