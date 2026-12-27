@@ -34,13 +34,13 @@ HTTPS는 앞단의 리버스 프록시(Nginx, Caddy 등)에서 처리합니다.
 | ------------- | --------------------------------------------------- |
 | 구성원        | `src/content/members.json`                          |
 | 지도교수 이력 | `src/content/professor.json`                        |
-| 연구 목록     | `src/content/research.json`                         |
-| 연구 상세 글  | `src/content/research/<slug>.ko.md`, `<slug>.en.md` |
+| 프로젝트 목록 | `src/content/research.json`                         |
+| 프로젝트 글   | `src/content/research/<slug>.ko.md`, `<slug>.en.md` |
 | 화면 문구     | `src/messages/ko.json`, `en.json`                   |
 | 사진          | `src/assets/`                                       |
 
-새 연구를 올리려면 `research.json`에 항목을 추가하고, 같은 `slug`로 글 두 개를 만든 뒤,
-대표 이미지를 `src/lib/research.ts`에 연결합니다. `"draft": true`인 글은 개발 서버에서만 보입니다.
+새 프로젝트를 올리려면 `research.json`에 항목을 추가하고, 같은 `slug`로 글 두 개를 만든 뒤,
+대표 이미지를 `src/lib/research.ts`에, 장비 앞면 그림을 `src/components/faces.tsx`에 연결합니다. (둘 다 선택) `"draft": true`인 글은 개발 서버에서만 보입니다.
 글 안의 `mermaid` 코드 블록은 다이어그램으로 그려집니다. 예시는 `mermaid-guide` 글에 있습니다.
 
 ## 사진을 올리기 전에

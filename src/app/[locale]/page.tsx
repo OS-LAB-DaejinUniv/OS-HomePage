@@ -1,38 +1,22 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import award from "@/assets/home/award.jpg";
-import desk from "@/assets/home/desk.jpg";
-import examPeriod from "@/assets/home/exam-period.jpg";
-import jointRetreat from "@/assets/home/joint-retreat.jpg";
-import rack from "@/assets/home/rack.jpg";
-import retreat from "@/assets/home/retreat.jpg";
-import servers from "@/assets/home/servers.jpg";
-import teachersDay from "@/assets/home/teachers-day.jpg";
-import teamwork from "@/assets/home/teamwork.jpg";
 import { AuthDemo } from "@/components/auth-demo";
-import { Dot } from "@/components/dot";
-import { ProjectList } from "@/components/project-list";
+import { Port } from "@/components/port";
+import { Unit } from "@/components/unit";
+import members from "@/content/members.json";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { featuredProjects } from "@/lib/research";
+import { featuredProjects, projects } from "@/lib/research";
 import { alternatesFor, contact } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
-// 배경 사진은 얼굴과 장비 정보가 드러나지 않도록 파일 자체를 흐리게 처리해 두었습니다.
-const strip = [servers, teamwork, award, rack, desk];
-
 const activities = ["server", "security", "personal"] as const;
 
-const life = [
-  ["retreat", retreat],
-  ["joint-retreat", jointRetreat],
-  ["teachers-day", teachersDay],
-  ["exam-period", examPeriod],
-] as const;
+// 처음부터 열어 두어 장비를 누르면 열린다는 것을 보여 줍니다.
+const openSlug = "smartlab";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { alternates: alternatesFor("/", (await params).locale) };
@@ -43,63 +27,43 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("home");
   const d = await getTranslations("demo");
+  const nav = await getTranslations("nav");
   const { demo } = await getMessages();
+  const more =
+    "inline-flex items-center gap-1.5 py-2 font-semibold text-cyan underline-offset-4 hover:underline";
 
   return (
     <>
-      <section>
-        <div className="wrap grid gap-8 pt-14 pb-12 md:pt-20 md:pb-16 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-16">
-          <h1 className="h-display whitespace-pre-line">
-            {t("title")}
-            <Dot />
-          </h1>
-          <div>
-            <p className="max-w-xl text-lg text-muted leading-relaxed">{t("lead")}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/research" className="btn bg-ink text-white hover:bg-blue-deep">
-                {t("ctaResearch")}
-              </Link>
-              <Link href="/members" className="btn px-3 text-blue-deep hover:underline">
-                {t("ctaMembers")}
-              </Link>
-            </div>
-          </div>
-        </div>
-        {/* 모바일 2장, 태블릿 3장, 데스크톱 5장 */}
-        <div className="grid h-[46svh] max-h-[30rem] min-h-72 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {strip.map((src, i) => (
-            <div
-              key={src.src}
-              className={`relative overflow-hidden ${i === 2 ? "hidden md:block" : i > 2 ? "hidden lg:block" : ""}`}
-            >
-              <Image
-                src={src}
-                alt=""
-                fill
-                preload={i < 2}
-                placeholder="blur"
-                sizes="(min-width: 1024px) 20vw, (min-width: 768px) 34vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
+      <section className="plate grid gap-x-16 gap-y-6 py-11 md:pt-16 md:pb-14 xl:grid-cols-[1.9fr_1fr] xl:items-end">
+        <h1 className="h-display whitespace-pre-line">{t("title")}</h1>
+        <p className="max-w-xl text-lg text-soft leading-relaxed">{t("lead")}</p>
+      </section>
+
+      <section aria-label={t("projectsLabel")} className="flex flex-col gap-[5px]">
+        {featuredProjects.map((p) => (
+          <Unit key={p.slug} project={p} locale={locale} open={p.slug === openSlug} />
+        ))}
+        <div className="plate py-4 text-right">
+          <Link href="/research" className={more}>
+            {t("projectsAll", { count: projects.length })} <ArrowRight aria-hidden size={18} />
+          </Link>
         </div>
       </section>
 
-      <section className="wrap section-y">
+      <section className="plate section-y">
         <h2 className="h-section">{t("activitiesTitle")}</h2>
-        <ul className="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-8 lg:gap-14">
+        <ul className="mt-9 grid gap-9 md:mt-12 md:grid-cols-3 md:gap-8 lg:gap-14">
           {activities.map((key) => (
             <li key={key}>
               <h3 className="font-bold text-xl tracking-tight">{t(`activities.${key}.title`)}</h3>
-              <p className="mt-3 text-muted leading-relaxed">{t(`activities.${key}.body`)}</p>
+              <p className="mt-3 text-soft leading-relaxed">{t(`activities.${key}.body`)}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="bg-mist">
-        <div className="wrap section-y">
+      <section className="border-edge border-t bg-unit pt-5">
+        <div className="tray section-y mx-2.5 lg:mx-5">
           <NextIntlClientProvider messages={{ demo }}>
             <AuthDemo>
               <h2 className="h-section">{d("title")}</h2>
@@ -118,54 +82,39 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="wrap section-y">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div>
-            <h2 className="h-section">{t("projectsTitle")}</h2>
-            <p className="mt-4 text-lg text-muted">{t("projectsLead")}</p>
-          </div>
-          <Link href="/research" className="text-link inline-flex items-center gap-1.5 py-2">
-            {t("projectsAll")} <ArrowRight aria-hidden size={18} />
+      <section className="plate section-y">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <h2 className="h-section">{nav("members")}</h2>
+          <Link href="/members" className={more}>
+            {t("membersAll")} <ArrowRight aria-hidden size={18} />
           </Link>
         </div>
-        <div className="mt-10 md:mt-14">
-          <ProjectList projects={featuredProjects} locale={locale} />
-        </div>
-      </section>
-
-      <section className="wrap pb-[clamp(4.5rem,3rem+6vw,8.5rem)]">
-        <h2 className="h-section">{t("lifeTitle")}</h2>
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-5">
-          {life.map(([key, src]) => (
-            <li key={key}>
-              <figure>
-                <Image
-                  src={src}
-                  alt=""
-                  placeholder="blur"
-                  sizes="(min-width: 768px) 24vw, 46vw"
-                  className="aspect-[3/4] w-full rounded-lg object-cover object-[50%_70%]"
-                />
-                <figcaption className="mt-3 font-medium">{t(`life.${key}`)}</figcaption>
-              </figure>
+        <ul className="mt-9 grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 xl:grid-cols-6">
+          {members.map((m, i) => (
+            <li key={m.name.en} className="flex flex-col">
+              <Port index={i} />
+              <div className="flex-1 bg-tray px-3 py-2 text-ink">
+                <p className="font-bold text-lg">{m.name[locale]}</p>
+                <p className="text-[0.9375rem] text-muted leading-snug">
+                  {m.interests[locale].slice(0, 2).join(", ")}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="border-line border-t">
-        <div className="wrap flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-24">
-          <div>
-            <h2 className="h-section">{t("contactTitle")}</h2>
-            <p className="mt-4 text-lg text-muted">{t("contactBody")}</p>
-          </div>
-          <a
-            href={`mailto:${contact.email}`}
-            className="btn self-start bg-ink text-white hover:bg-blue-deep md:self-auto"
-          >
-            {contact.email}
-          </a>
+      <section className="plate flex flex-col gap-7 py-12 md:flex-row md:items-center md:justify-between md:py-16">
+        <div>
+          <h2 className="h-section">{t("contactTitle")}</h2>
+          <p className="mt-3 text-lg text-soft">{t("contactBody")}</p>
         </div>
+        <a
+          href={`mailto:${contact.email}`}
+          className="btn self-start bg-snow text-ink hover:bg-cyan md:self-auto"
+        >
+          {contact.email}
+        </a>
       </section>
     </>
   );

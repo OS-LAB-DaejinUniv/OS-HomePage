@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageTitle } from "@/components/page-title";
-import { ProjectList } from "@/components/project-list";
+import { Unit } from "@/components/unit";
 import type { Locale } from "@/i18n/routing";
 import { projects } from "@/lib/research";
 import { alternatesFor } from "@/lib/site";
@@ -26,9 +26,9 @@ export default async function ResearchPage({ params }: Props) {
   return (
     <>
       <PageTitle title={t("title")} lead={t("lead")} />
-      <div className="wrap pb-24 lg:pb-36">
-        <ProjectList projects={projects} locale={locale} as="h2" detailed />
-      </div>
+      {projects.map((p) => (
+        <Unit key={p.slug} project={p} locale={locale} />
+      ))}
     </>
   );
 }

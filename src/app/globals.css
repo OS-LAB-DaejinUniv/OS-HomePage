@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
 
-/* 색은 모두 OS Lab 로고에서 가져왔습니다. */
+/* 강조색은 OS Lab 로고, 바탕색은 서버 랙에서 가져왔습니다. */
 @theme {
   --font-sans:
     "Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -13,17 +13,28 @@
   --color-blue: #058edc;
   --color-blue-deep: #0065a3;
   --color-dot: #ffc32e;
+  /* 랙: 바탕, 기둥, 빈 패널, 장비, 모서리, 어두운 면 위의 글자 */
+  --color-base: #0a0d0f;
+  --color-rail: #30393f;
+  --color-plate: #20272b;
+  --color-unit: #262e33;
+  --color-edge: #47535a;
+  --color-snow: #eef3f5;
+  --color-soft: #b9c5cb;
+  --color-tray: #f1f5f7;
+  --color-ok: #6fe3a1;
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
+    interpolate-size: allow-keywords;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-base font-sans text-snow antialiased;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -36,26 +47,51 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--color-blue);
+    outline: 3px solid var(--color-cyan);
     outline-offset: 3px;
-    border-radius: 4px;
   }
   ::selection {
-    background: color-mix(in srgb, var(--color-cyan) 35%, white);
+    background: var(--color-blue-deep);
+    color: white;
   }
 }
 
-@utility wrap {
-  width: 100%;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+/* 랙 기둥. 구멍은 배경으로 그립니다. */
+@utility rail {
+  background:
+    repeating-linear-gradient(
+      transparent 0 14px,
+      var(--color-base) 14px 30px,
+      transparent 30px 44px
+    )
+    50% 0 / 8px 100% no-repeat var(--color-rail);
+  @variant md {
+    background-size: 16px 100%;
+  }
+}
+
+/* 장비 사이에 끼우는 빈 패널 */
+@utility plate {
+  border-top: 1px solid #3d484e;
+  background: var(--color-plate);
+  padding-inline: clamp(1.25rem, 3.4vw, 3rem);
+}
+
+/* 장비에서 꺼낸 밝은 서랍. 긴 글과 도표는 여기에 둡니다. */
+@utility tray {
+  background: var(--color-tray);
+  color: var(--color-ink);
+  color-scheme: light;
+  padding-inline: clamp(1.25rem, 3.4vw, 3rem);
+  & :focus-visible {
+    outline-color: var(--color-blue-deep);
+  }
 }
 
 @utility h-display {
-  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
-  line-height: 1.12;
-  font-weight: 700;
+  font-size: clamp(2.375rem, 1.3rem + 4.2vw, 5rem);
+  line-height: 1.14;
+  font-weight: 750;
   letter-spacing: -0.035em;
 }
 
@@ -74,7 +110,7 @@
 }
 
 @utility section-y {
-  padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
 }
 
 @utility btn {
@@ -83,7 +119,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.625rem 1.5rem;
   font-weight: 600;
   transition:
@@ -100,7 +136,27 @@
   }
 }
 
-/* 연구 상세 글 (Markdown) */
+/* 누르면 서랍이 열리는 장비. 지원하는 브라우저에서는 미끄러지듯 열립니다. */
+.unit {
+  & > summary {
+    list-style: none;
+  }
+  & > summary::-webkit-details-marker {
+    display: none;
+  }
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      content-visibility 0.35s allow-discrete;
+  }
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* 프로젝트 상세 글 (Markdown) */
 .prose {
   font-size: 1.0625rem;
   line-height: 1.8;
@@ -145,14 +201,14 @@
   }
   & code {
     border-radius: 4px;
-    background: var(--color-mist);
+    background: #dfe8ed;
     padding: 0.15em 0.4em;
     font-size: 0.9em;
   }
   & pre {
     overflow-x: auto;
     border-radius: 8px;
-    background: var(--color-mist);
+    background: #dfe8ed;
     padding: 1.25rem;
     line-height: 1.6;
   }
@@ -167,9 +223,11 @@
   }
   & th,
   & td {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid #cbd6dc;
     padding: 0.6em 1em 0.6em 0;
     text-align: left;
+    /* 좁은 화면에서 단어 중간을 끊는 대신 표를 옆으로 넘깁니다. */
+    overflow-wrap: normal;
   }
 }
 
@@ -179,7 +237,8 @@
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  ::details-content {
     /* biome-ignore lint/complexity/noImportantStyles: 모션 줄이기 설정이 항상 우선해야 합니다. */
     animation: none !important;
     /* biome-ignore lint/complexity/noImportantStyles: 위와 같습니다. */

@@ -7,8 +7,8 @@ export default function NotFound() {
   return (
     <>
       <PageTitle title={t("title")} lead={t("body")} />
-      <div className="wrap pb-32">
-        <Link href="/" className="btn bg-ink text-white hover:bg-blue-deep">
+      <div className="plate flex-1 py-12">
+        <Link href="/" className="btn bg-snow text-ink hover:bg-cyan">
           {t("home")}
         </Link>
       </div>

@@ -1,5 +1,91 @@
 [
   {
+    "slug": "onecard",
+    "date": "2025-08-05",
+    "name": {
+      "ko": "OneCard",
+      "en": "OneCard"
+    },
+    "tagline": {
+      "ko": "회사 서비스에 ID 카드로 로그인하는 인증 시스템",
+      "en": "Sign in to company services with an ID card"
+    },
+    "summary": {
+      "ko": "OAuth 2.0으로 연동한 사내 서비스에 로그인할 때 휴대폰으로 알림을 보내고, ID 카드를 태그해 본인을 확인합니다. 구성원과 부서별 권한 관리, 접속 기록 대시보드를 함께 제공합니다.",
+      "en": "When someone signs in to a service connected over OAuth 2.0, OneCard notifies their phone and asks for an ID card tap. It also manages permissions by member and department and shows access logs on a dashboard."
+    },
+    "link": "https://github.com/OneCard-OSS/OneCard",
+    "featured": true,
+    "draft": false,
+    "parts": [
+      {
+        "label": {
+          "ko": "인증 서버",
+          "en": "Auth server"
+        },
+        "value": "FastAPI"
+      },
+      {
+        "label": {
+          "ko": "알림 서버",
+          "en": "Notifications"
+        },
+        "value": "Node.js"
+      },
+      {
+        "label": {
+          "ko": "데이터",
+          "en": "Data"
+        },
+        "value": "PostgreSQL, Redis"
+      },
+      {
+        "label": {
+          "ko": "배포",
+          "en": "Deployment"
+        },
+        "value": "Docker Compose"
+      }
+    ],
+    "inProgress": false
+  },
+  {
+    "slug": "server-monitoring",
+    "date": "2025-08-28",
+    "name": {
+      "ko": "ServerMonitoring",
+      "en": "ServerMonitoring"
+    },
+    "tagline": {
+      "ko": "서버 자원이 부족해지면 먼저 알림",
+      "en": "Alerts before a server runs out of room"
+    },
+    "summary": {
+      "ko": "서버의 CPU, 메모리, 디스크 사용률을 1분마다 확인하고 기준을 넘으면 웹훅으로 알립니다. 매일 아침 9시에는 상태 요약을 보냅니다.",
+      "en": "Checks CPU, memory and disk usage every minute and sends a webhook alert when a threshold is crossed, plus a status summary at 9 a.m. each day."
+    },
+    "link": "https://github.com/OS-LAB-DaejinUniv/ServerMonitoring",
+    "featured": true,
+    "draft": false,
+    "parts": [
+      {
+        "label": {
+          "ko": "언어",
+          "en": "Language"
+        },
+        "value": "Python"
+      },
+      {
+        "label": {
+          "ko": "측정",
+          "en": "Metrics"
+        },
+        "value": "psutil"
+      }
+    ],
+    "inProgress": false
+  },
+  {
     "slug": "smartlab",
     "date": "2024-05-17",
     "name": {
@@ -16,7 +102,45 @@
     },
     "link": "https://github.com/OS-LAB-DaejinUniv/Smart-Lab",
     "featured": true,
-    "draft": false
+    "draft": false,
+    "parts": [
+      {
+        "label": {
+          "ko": "카드",
+          "en": "Card"
+        },
+        "value": "Java Card"
+      },
+      {
+        "label": {
+          "ko": "판독기",
+          "en": "Reader"
+        },
+        "value": "Arduino, PN532"
+      },
+      {
+        "label": {
+          "ko": "화면",
+          "en": "Screen"
+        },
+        "value": "Next.js"
+      },
+      {
+        "label": {
+          "ko": "서버",
+          "en": "Server"
+        },
+        "value": "Node.js, SQLite"
+      },
+      {
+        "label": {
+          "ko": "앱",
+          "en": "App"
+        },
+        "value": "Flutter"
+      }
+    ],
+    "inProgress": false
   },
   {
     "slug": "oslabid",
@@ -35,83 +159,24 @@
     },
     "link": "https://github.com/OS-LAB-DaejinUniv/Smart-Lab/blob/main/smartcard/README.md",
     "featured": true,
-    "draft": false
-  },
-  {
-    "slug": "onecard",
-    "date": "2025-08-05",
-    "name": {
-      "ko": "OneCard",
-      "en": "OneCard"
-    },
-    "tagline": {
-      "ko": "회사 서비스에 ID 카드로 로그인하는 인증 시스템",
-      "en": "Sign in to company services with an ID card"
-    },
-    "summary": {
-      "ko": "OAuth 2.0으로 연동한 사내 서비스에 로그인할 때 휴대폰으로 알림을 보내고, ID 카드를 태그해 본인을 확인합니다. 구성원과 부서별 권한 관리, 접속 기록 대시보드를 함께 제공합니다.",
-      "en": "When someone signs in to a service connected over OAuth 2.0, OneCard notifies their phone and asks for an ID card tap. It also manages permissions by member and department and shows access logs on a dashboard."
-    },
-    "link": "https://github.com/OneCard-OSS/OneCard",
-    "featured": true,
-    "draft": false
-  },
-  {
-    "slug": "ospass",
-    "date": "2023-03-10",
-    "name": {
-      "ko": "OSPass",
-      "en": "OSPass"
-    },
-    "tagline": {
-      "ko": "스마트카드 로그인 서비스 (개발 중)",
-      "en": "Smart card sign-in service (in development)"
-    },
-    "summary": {
-      "ko": "OAuth 2.0 방식으로 비밀번호 대신 ID 카드를 태그해 로그인하는 서비스입니다. 인증 서버의 핵심 기능까지 구현했으며, 실제 서비스에 쓰려면 보안과 연동 작업이 더 필요합니다.",
-      "en": "A sign-in service based on OAuth 2.0 that uses an ID card tap instead of a password. The core of the authentication server is built; security and integration work remains before real use."
-    },
-    "link": "https://github.com/OS-LAB-DaejinUniv/OSPass/tree/auth",
-    "featured": false,
-    "draft": false
-  },
-  {
-    "slug": "fingerprint-detector",
-    "date": "2025-12-12",
-    "name": {
-      "ko": "Fingerprint Detector",
-      "en": "Fingerprint Detector"
-    },
-    "tagline": {
-      "ko": "브라우저 지문과 IP를 분석하는 도구",
-      "en": "Browser fingerprint and IP analysis"
-    },
-    "summary": {
-      "ko": "브라우저가 남기는 고유한 흔적을 모아 얼마나 추적당하기 쉬운지 점수로 보여 주고, 접속한 IP의 VPN과 프록시 사용 여부를 확인합니다. 연구실 구성원의 개인 프로젝트입니다.",
-      "en": "Collects the traces a browser leaves behind, scores how easily it can be tracked, and checks whether an IP belongs to a VPN or proxy. A personal project by a lab member."
-    },
-    "link": "https://github.com/JJ-IM/fingerprint-detector",
-    "featured": false,
-    "draft": false
-  },
-  {
-    "slug": "server-monitoring",
-    "date": "2025-08-28",
-    "name": {
-      "ko": "ServerMonitoring",
-      "en": "ServerMonitoring"
-    },
-    "tagline": {
-      "ko": "서버 자원 사용량 알림",
-      "en": "Server resource alerts"
-    },
-    "summary": {
-      "ko": "서버의 CPU, 메모리, 디스크 사용률을 1분마다 확인하고 기준을 넘으면 웹훅으로 알립니다. 매일 아침 9시에는 상태 요약을 보냅니다.",
-      "en": "Checks CPU, memory and disk usage every minute and sends a webhook alert when a threshold is crossed, plus a status summary at 9 a.m. each day."
-    },
-    "link": "https://github.com/OS-LAB-DaejinUniv/ServerMonitoring",
-    "featured": false,
-    "draft": false
+    "draft": false,
+    "parts": [
+      {
+        "label": {
+          "ko": "카드",
+          "en": "Card"
+        },
+        "value": "Java Card 3.0.5"
+      },
+      {
+        "label": {
+          "ko": "암호화",
+          "en": "Encryption"
+        },
+        "value": "AES-128"
+      }
+    ],
+    "inProgress": false
   },
   {
     "slug": "os-diskinfo",
@@ -130,7 +195,81 @@
     },
     "link": "https://github.com/OS-LAB-DaejinUniv/OS-DiskInfo",
     "featured": false,
-    "draft": false
+    "draft": false,
+    "parts": [
+      {
+        "label": {
+          "ko": "언어",
+          "en": "Language"
+        },
+        "value": "Bash"
+      }
+    ],
+    "inProgress": false
+  },
+  {
+    "slug": "fingerprint-detector",
+    "date": "2025-12-12",
+    "name": {
+      "ko": "Fingerprint Detector",
+      "en": "Fingerprint Detector"
+    },
+    "tagline": {
+      "ko": "브라우저 지문과 IP를 분석하는 도구",
+      "en": "Browser fingerprint and IP analysis"
+    },
+    "summary": {
+      "ko": "브라우저가 남기는 고유한 흔적을 모아 얼마나 추적당하기 쉬운지 점수로 보여 주고, 접속한 IP의 VPN과 프록시 사용 여부를 확인합니다. 연구실 구성원의 개인 프로젝트입니다.",
+      "en": "Collects the traces a browser leaves behind, scores how easily it can be tracked, and checks whether an IP belongs to a VPN or proxy. A personal project by a lab member."
+    },
+    "link": "https://github.com/JJ-IM/fingerprint-detector",
+    "featured": false,
+    "draft": false,
+    "parts": [],
+    "inProgress": false
+  },
+  {
+    "slug": "ospass",
+    "date": "2023-03-10",
+    "name": {
+      "ko": "OSPass",
+      "en": "OSPass"
+    },
+    "tagline": {
+      "ko": "스마트카드 로그인 서비스 (개발 중)",
+      "en": "Smart card sign-in service (in development)"
+    },
+    "summary": {
+      "ko": "OAuth 2.0 방식으로 비밀번호 대신 ID 카드를 태그해 로그인하는 서비스입니다. 인증 서버의 핵심 기능까지 구현했으며, 실제 서비스에 쓰려면 보안과 연동 작업이 더 필요합니다.",
+      "en": "A sign-in service based on OAuth 2.0 that uses an ID card tap instead of a password. The core of the authentication server is built; security and integration work remains before real use."
+    },
+    "link": "https://github.com/OS-LAB-DaejinUniv/OSPass/tree/auth",
+    "featured": false,
+    "draft": false,
+    "parts": [
+      {
+        "label": {
+          "ko": "인증 서버",
+          "en": "Auth server"
+        },
+        "value": "FastAPI"
+      },
+      {
+        "label": {
+          "ko": "데이터",
+          "en": "Data"
+        },
+        "value": "PostgreSQL, Redis"
+      },
+      {
+        "label": {
+          "ko": "알림 전달",
+          "en": "Messaging"
+        },
+        "value": "RabbitMQ"
+      }
+    ],
+    "inProgress": true
   },
   {
     "slug": "tinyfs",
@@ -149,7 +288,9 @@
     },
     "link": null,
     "featured": false,
-    "draft": false
+    "draft": false,
+    "parts": [],
+    "inProgress": false
   },
   {
     "slug": "smartlab-api",
@@ -168,7 +309,9 @@
     },
     "link": "http://jay.oslab/smartlab",
     "featured": false,
-    "draft": false
+    "draft": false,
+    "parts": [],
+    "inProgress": false
   },
   {
     "slug": "mermaid-guide",
@@ -187,6 +330,8 @@
     },
     "link": "https://github.com/mermaid-js/mermaid",
     "featured": false,
-    "draft": true
+    "draft": true,
+    "parts": [],
+    "inProgress": false
   }
 ]

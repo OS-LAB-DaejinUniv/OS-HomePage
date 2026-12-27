@@ -3,13 +3,13 @@
     "title": "OS Lab | 대진대학교 운영체제 연구실",
     "description": "서버를 직접 조립하고, 운영하고, 지키는 대진대학교 운영체제 연구실입니다.",
     "professor": "지도교수",
-    "research": "연구 활동",
+    "research": "프로젝트",
     "members": "구성원"
   },
   "nav": {
     "label": "주 메뉴",
     "home": "OS Lab 홈",
-    "research": "연구 활동",
+    "research": "프로젝트",
     "members": "구성원",
     "professor": "지도교수",
     "menuOpen": "메뉴 열기",
@@ -18,10 +18,8 @@
     "skip": "본문으로 건너뛰기"
   },
   "home": {
-    "title": "서버를 직접 조립하고,\n운영하고, 지킵니다",
-    "lead": "대진대학교 운영체제 연구실 OS Lab은 하드웨어와 보안부터 그 위에서 돌아가는 서비스까지 직접 만들며 배웁니다.",
-    "ctaResearch": "연구 활동 보기",
-    "ctaMembers": "구성원 만나기",
+    "title": "서버를 돌리고,\n필요한 건 직접 만듭니다",
+    "lead": "대진대학교 운영체제 연구실 OS Lab입니다. 서버에서 돌아가는 프로그램부터 카드 판독기와 월패드 같은 장치까지 구성원이 만들고 운영합니다.",
     "activitiesTitle": "장비를 만지며 배우는 세 가지",
     "activities": {
       "server": {
@@ -37,18 +35,11 @@
         "body": "개인 실습용 PC와 연구실 서버로 각자의 연구 환경을 갖춥니다. 공용 서버에서는 함께 프로젝트를 진행하고 서로 피드백합니다."
       }
     },
-    "projectsTitle": "직접 만들어 쓰는 것들",
-    "projectsLead": "연구실에 필요한 것은 직접 설계하고 구현합니다.",
-    "projectsAll": "연구 활동 전체 보기",
-    "lifeTitle": "연구실 밖에서도 함께",
-    "life": {
-      "retreat": "연구실 MT",
-      "joint-retreat": "연구실 연합 MT",
-      "teachers-day": "스승의 날",
-      "exam-period": "시험기간"
-    },
+    "projectsAll": "프로젝트 {count}개 모두 보기",
     "contactTitle": "연구실이 궁금하다면",
-    "contactBody": "이공학관 다동 A9-4131로 찾아오거나 메일을 보내 주세요."
+    "contactBody": "이공학관 다동 A9-4131로 찾아오거나 메일을 보내 주세요.",
+    "projectsLabel": "대표 프로젝트",
+    "membersAll": "구성원 소개 보기"
   },
   "demo": {
     "title": "카드 한 장으로 증명하는 방법",
@@ -72,12 +63,13 @@
     "more": "OSLabID 자세히 보기"
   },
   "research": {
-    "title": "연구 활동",
-    "lead": "스마트카드와 인증부터 월패드, 서버 관리 도구까지. 연구실에서 직접 설계하고 구현한 프로젝트입니다.",
-    "back": "연구 활동",
+    "title": "프로젝트",
+    "lead": "서버 도구와 인증부터 스마트카드, 월패드까지. 연구실에서 직접 설계하고 구현했습니다. 장비를 누르면 설명이 열립니다.",
+    "back": "프로젝트",
     "repo": "GitHub에서 보기",
     "campusDocs": "API 문서 (교내망 전용)",
-    "next": "다음 프로젝트"
+    "next": "다음 프로젝트",
+    "more": "{name} 자세히 보기"
   },
   "members": {
     "title": "구성원",

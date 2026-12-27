@@ -22,7 +22,7 @@ export const projects = data
   .filter((p) => !p.draft || process.env.NODE_ENV === "development")
   .map((p) => ({ ...p, image: images[p.slug] }));
 
-// 홈에는 대표 프로젝트만, 연구 활동 페이지에는 전체를 보여 줍니다.
+// 홈에는 대표 프로젝트만, 프로젝트 페이지에는 전체를 보여 줍니다.
 export const featuredProjects = projects.filter((p) => p.featured);
 
 export type Project = (typeof projects)[number];

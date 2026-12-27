@@ -3,13 +3,13 @@
     "title": "OS Lab | Operating Systems Lab, Daejin University",
     "description": "The Operating Systems Lab at Daejin University. We build servers, run them, and keep them secure.",
     "professor": "Advisor",
-    "research": "Research",
+    "research": "Projects",
     "members": "Members"
   },
   "nav": {
     "label": "Main",
     "home": "OS Lab home",
-    "research": "Research",
+    "research": "Projects",
     "members": "Members",
     "professor": "Advisor",
     "menuOpen": "Open menu",
@@ -18,10 +18,8 @@
     "skip": "Skip to content"
   },
   "home": {
-    "title": "We build servers, run them, and keep them secure",
-    "lead": "OS Lab is the operating systems lab at Daejin University. We learn by building everything ourselves, from the hardware and its security to the services on top.",
-    "ctaResearch": "See our research",
-    "ctaMembers": "Meet the members",
+    "title": "We run servers\nand build our tools",
+    "lead": "OS Lab is the operating systems lab at Daejin University. Our members build and run everything from server software to devices like card readers and wall pads.",
     "activitiesTitle": "Three ways we learn on real equipment",
     "activities": {
       "server": {
@@ -37,18 +35,11 @@
         "body": "Everyone gets their own setup with a practice PC and lab servers. On shared servers we run projects together and give each other feedback."
       }
     },
-    "projectsTitle": "Things we made for ourselves",
-    "projectsLead": "When the lab needs something, we design and build it.",
-    "projectsAll": "See all research",
-    "lifeTitle": "Together outside the lab, too",
-    "life": {
-      "retreat": "Lab retreat",
-      "joint-retreat": "Joint lab retreat",
-      "teachers-day": "Teachers' Day",
-      "exam-period": "Exam period"
-    },
+    "projectsAll": "See all {count} projects",
     "contactTitle": "Curious about the lab?",
-    "contactBody": "Visit us at A9-4131, Science and Engineering Building, or send us an email."
+    "contactBody": "Visit us at A9-4131, Science and Engineering Building, or send us an email.",
+    "projectsLabel": "Main projects",
+    "membersAll": "Meet the members"
   },
   "demo": {
     "title": "How one card proves who you are",
@@ -72,12 +63,13 @@
     "more": "Read about OSLabID"
   },
   "research": {
-    "title": "Research",
-    "lead": "From smart cards and sign-in to a wall pad and server tools: projects designed and built in the lab.",
-    "back": "Research",
+    "title": "Projects",
+    "lead": "Server tools, sign-in systems, smart cards and wall pads, all designed and built in the lab. Select a unit to open it.",
+    "back": "Projects",
     "repo": "View on GitHub",
     "campusDocs": "API docs (campus network only)",
-    "next": "Next project"
+    "next": "Next project",
+    "more": "More about {name}"
   },
   "members": {
     "title": "Members",

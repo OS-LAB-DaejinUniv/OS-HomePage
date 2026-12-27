@@ -31,14 +31,14 @@ export default async function ProfessorPage({ params }: Props) {
   ];
 
   return (
-    <div className="wrap pt-14 pb-24 md:pt-24 lg:pb-36">
-      <section className="grid gap-10 md:grid-cols-[16rem_1fr] md:gap-14 lg:grid-cols-[20rem_1fr] lg:gap-20">
+    <>
+      <section className="plate grid gap-10 py-12 md:grid-cols-[16rem_1fr] md:gap-14 md:py-16 lg:grid-cols-[18rem_1fr] lg:gap-20">
         <Image
           src={photo}
           alt={professor.name[locale]}
           preload
           sizes="(min-width: 1024px) 20rem, 16rem"
-          className="aspect-[9/10] w-52 self-start rounded-lg object-cover md:w-full"
+          className="aspect-[9/10] w-52 self-start object-cover md:w-full"
         />
         <div>
           <h1 className="h-page">
@@ -47,10 +47,16 @@ export default async function ProfessorPage({ params }: Props) {
           </h1>
           <p className="mt-3 font-semibold text-xl">{professor.role[locale]}</p>
           <p className="mt-5 flex flex-wrap gap-x-6">
-            <a className="text-link py-2" href={`mailto:${professor.email}`}>
+            <a
+              className="py-2 font-semibold text-cyan underline-offset-4 hover:underline"
+              href={`mailto:${professor.email}`}
+            >
               {professor.email}
             </a>
-            <a className="text-link py-2" href={`tel:+82-${professor.phone.slice(1)}`}>
+            <a
+              className="py-2 font-semibold text-cyan underline-offset-4 hover:underline"
+              href={`tel:+82-${professor.phone.slice(1)}`}
+            >
               {professor.phone}
             </a>
           </p>
@@ -58,11 +64,11 @@ export default async function ProfessorPage({ params }: Props) {
             {facts.map(([label, value]) => (
               <div key={label} className="contents">
                 <dt className="mt-3 font-semibold sm:mt-0">{label}</dt>
-                <dd className="text-muted leading-relaxed">{value}</dd>
+                <dd className="text-soft leading-relaxed">{value}</dd>
               </div>
             ))}
             <dt className="mt-3 font-semibold sm:mt-0">{t("education")}</dt>
-            <dd className="text-muted leading-relaxed">
+            <dd className="text-soft leading-relaxed">
               {professor.education[locale].map((line) => (
                 <p key={line}>{line}</p>
               ))}
@@ -71,7 +77,7 @@ export default async function ProfessorPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-[20rem_1fr] lg:gap-20">
+      <div className="tray mx-2.5 -mt-[5px] grid flex-1 gap-12 py-12 md:py-16 lg:mx-5 lg:grid-cols-[17rem_1fr] lg:gap-20">
         <nav aria-label={t("sections")} className="hidden lg:block">
           <ul className="sticky top-28">
             {professor.sections.map((s) => (
@@ -87,11 +93,11 @@ export default async function ProfessorPage({ params }: Props) {
           {professor.sections.map((s) => (
             <section key={s.id} id={s.id}>
               <h2 className="font-bold text-2xl tracking-tight md:text-3xl">{s.title[locale]}</h2>
-              <ul className="mt-6 border-line border-t">
+              <ul className="mt-6 border-[#cbd6dc] border-t">
                 {s.items.map((item) => (
                   <li
                     key={`${item.date}-${item.title.ko}-${item.detail.ko}`}
-                    className="grid gap-x-6 gap-y-1 border-line border-b py-4 sm:grid-cols-[9.5rem_1fr]"
+                    className="grid gap-x-6 gap-y-1 border-[#cbd6dc] border-b py-4 sm:grid-cols-[9.5rem_1fr]"
                   >
                     <span className="text-muted text-sm tabular-nums leading-7">{item.date}</span>
                     <div>
@@ -107,6 +113,6 @@ export default async function ProfessorPage({ params }: Props) {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
