@@ -38,24 +38,24 @@ export function RackViewer() {
           className={`absolute inset-0 size-full object-contain ${ready ? "invisible" : ""}`}
         />
       </div>
-      <ul className="mt-6 border-edge border-t lg:mt-0">
+      <ul className="mt-6 border-line border-t lg:mt-0">
         {order.map((name) => {
           const open = selected === name;
           return (
-            <li key={name} className="border-edge border-b">
+            <li key={name} className="border-line border-b">
               <button
                 type="button"
                 aria-expanded={open}
                 onClick={() => setSelected(open ? null : name)}
-                className={`flex min-h-13 w-full items-center justify-between gap-4 py-3 text-left font-semibold text-lg hover:text-cyan ${open ? "text-cyan" : ""}`}
+                className={`flex min-h-13 w-full items-center justify-between gap-4 py-3 text-left font-semibold text-lg hover:text-blue-deep ${open ? "text-blue-deep" : ""}`}
               >
                 {t(`items.${name}.name`)}
                 <span
                   aria-hidden
-                  className={`size-2.5 rounded-[45%] transition-colors ${open ? "bg-dot" : "bg-edge"}`}
+                  className={`size-2.5 rounded-[45%] transition-colors ${open ? "bg-dot" : "bg-line"}`}
                 />
               </button>
-              <p className={`pb-5 text-soft leading-relaxed ${open ? "" : "hidden"}`}>
+              <p className={`pb-5 text-muted leading-relaxed ${open ? "" : "hidden"}`}>
                 {t(`items.${name}.body`)}
               </p>
             </li>

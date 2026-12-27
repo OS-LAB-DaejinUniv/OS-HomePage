@@ -39,7 +39,7 @@ export default async function HomePage({ params }: Props) {
         {/* 글자가 놓이는 쪽을 어둡게 */}
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-linear-to-t from-25% from-base via-55% via-base/55 to-80% to-base/0 lg:bg-linear-to-r lg:from-0% lg:from-base/95 lg:via-48% lg:via-base/75 lg:to-85% xl:via-32% xl:via-base/65 xl:to-60%"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-25% from-base via-55% via-base/55 to-80% to-base/0 lg:bg-linear-to-r lg:from-0% lg:from-base/95 lg:via-48% lg:via-base/80 lg:to-85% xl:via-34% xl:via-base/78 xl:to-60%"
         />
         <div
           aria-hidden
@@ -74,9 +74,9 @@ export default async function HomePage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="gutter section-y border-edge border-t">
+      <section className="paper section-y">
         <h2 className="h-section">{r("title")}</h2>
-        <p className="mt-4 max-w-2xl text-lg text-soft leading-relaxed">{r("lead")}</p>
+        <p className="mt-4 max-w-2xl text-lg text-muted leading-relaxed">{r("lead")}</p>
         <div className="mt-6 lg:mt-4">
           <NextIntlClientProvider messages={{ rack }}>
             <RackViewer />
@@ -84,7 +84,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="gutter section-y border-edge border-t">
+      <section className="gutter section-y">
         <h2 className="h-section">{t("activitiesTitle")}</h2>
         <ul className="mt-9 grid gap-9 md:mt-12 md:grid-cols-3 md:gap-8 lg:gap-14">
           {activities.map((key) => (

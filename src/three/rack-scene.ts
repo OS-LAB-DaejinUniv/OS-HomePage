@@ -62,7 +62,7 @@ export async function createRackScene(
     },
   });
   const { scene, camera, renderer } = stage;
-  scene.environmentIntensity = 0.38;
+  scene.environmentIntensity = 0.7;
   const model3d = gltf.scene;
   scene.add(model3d);
 
@@ -123,14 +123,14 @@ export async function createRackScene(
       transparent: true,
       depthWrite: false,
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `varying vec2 vUv; void main(){ vec2 p = (vUv - 0.5) * vec2(2.4, 2.6); vec2 q = max(abs(p) - vec2(0.42, 0.4), 0.0); float d = length(q); vec3 c = mix(vec3(0.0), vec3(0.16, 0.2, 0.22), smoothstep(0.0, 0.3, d)); float a = mix(0.85, 0.5, smoothstep(0.0, 0.25, d)) * (1.0 - smoothstep(0.08, 0.62, d)); gl_FragColor = vec4(c, a); }`,
+      fragmentShader: `varying vec2 vUv; void main(){ vec2 p = (vUv - 0.5) * vec2(2.4, 2.6); vec2 q = max(abs(p) - vec2(0.46, 0.44), 0.0); float d = length(q); float a = 0.62 * exp(-d * 11.0) + 0.2 * exp(-d * 4.5); gl_FragColor = vec4(0.05, 0.065, 0.08, a * (1.0 - smoothstep(0.3, 0.72, d))); }`,
     }),
   );
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -extent.y / 2 - 0.2;
   scene.add(shadow);
 
-  const key = new DirectionalLight(0xfff4e6, 2.7);
+  const key = new DirectionalLight(0xfbfdff, 2.6);
   key.position.set(-70, 95, 130);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -145,9 +145,9 @@ export async function createRackScene(
     near: 20,
     far: 320,
   });
-  const rim = new DirectionalLight(0x8fdcff, 1.6);
+  const rim = new DirectionalLight(0xffffff, 1.0);
   rim.position.set(110, 50, -60);
-  const fill = new DirectionalLight(0xdfeeff, 0.55);
+  const fill = new DirectionalLight(0xf2f7ff, 0.9);
   fill.position.set(90, 10, 120);
   scene.add(key, rim, fill);
 
@@ -175,7 +175,7 @@ export async function createRackScene(
     else goalTarget.set(0, 0, 0);
     const far = part
       ? reach(Math.max(part.size.x, 34), Math.max(Math.min(part.size.y, 46), 20), 1.25)
-      : reach(extent.x * 1.02 + extent.z * 0.3, extent.y, 1.22);
+      : reach(extent.x * 1.02 + extent.z * 0.3, extent.y, 1.34);
 
     const jump = still || distance === 0;
     const go = (from: number, to: number, speed: number) =>
@@ -198,7 +198,7 @@ export async function createRackScene(
     let settling = Math.abs(distance - far) > 0.05 || Math.abs(yaw - goal.yaw - sway) > 0.001;
     for (const p of parts) {
       const chosen = p.name === selected;
-      const dim = selected && !chosen ? 0.2 : 1;
+      const dim = selected && !chosen ? 0.42 : 1;
       p.dim = go(p.dim, dim, 6);
       if (Math.abs(p.dim - dim) > 0.005) settling = true;
       p.out = go(p.out, chosen && isDevice(p.name) ? (SLIDE[p.name] ?? 0) : 0, 5);
@@ -237,7 +237,7 @@ export async function createRackScene(
     drag: (dx, dy) => {
       dragging = true;
       idle = 0;
-      goal.yaw = Math.max(-1.5, Math.min(1.5, goal.yaw - dx * 0.008));
+      goal.yaw = Math.max(-1.15, Math.min(1.15, goal.yaw - dx * 0.008));
       goal.pitch = Math.max(-0.1, Math.min(0.75, goal.pitch + dy * 0.006));
       stage.invalidate();
     },
