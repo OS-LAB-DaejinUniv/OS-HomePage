@@ -47,10 +47,6 @@
     "tap": "Tap the card",
     "again": "Tap again",
     "running": "Authenticating",
-    "cardName": "Name",
-    "cardGuest": "Visitor",
-    "cardPlace": "Room",
-    "cardPlaceValue": "A9-4131",
     "reader": "Reader",
     "card": "Card",
     "step1": "Creates a random challenge and sends it to the card",
@@ -60,7 +56,9 @@
     "match": "Match, authenticated",
     "keyStays": "The secret key never leaves the card",
     "note": "This demo runs real AES-128 in your browser. It does not use the keys of actual lab cards.",
-    "more": "Read about OSLabID"
+    "more": "Read about OSLabID",
+    "hint": "Drag to turn the card, tap to use it",
+    "cardAlt": "An OSLabID card floating in front of a card reader"
   },
   "research": {
     "title": "Projects",
@@ -104,5 +102,40 @@
     "title": "Page not found",
     "body": "The address has changed or the page does not exist.",
     "home": "Go to home"
+  },
+  "rack": {
+    "title": "Turn the rack around",
+    "lead": "Our lab gear, rebuilt in 3D. Drag to rotate it and select a device to see what it does.",
+    "alt": "A rack of network gear and servers with a desktop server beside it",
+    "items": {
+      "kvm": {
+        "name": "KVM switch",
+        "body": "Controls several servers in turn with one monitor and keyboard."
+      },
+      "switch": {
+        "name": "Network switch",
+        "body": "Brings the cables from servers and PCs together so they can talk to each other."
+      },
+      "patch": {
+        "name": "Patch panel",
+        "body": "Sorts cables coming from different places into numbered sockets."
+      },
+      "board": {
+        "name": "Embedded boards",
+        "body": "A Raspberry Pi and an Arduino. They are the brains of devices we build, such as the wall pad."
+      },
+      "server": {
+        "name": "Rack server",
+        "body": "A flat computer that runs programs around the clock. They stack in the rack."
+      },
+      "storage": {
+        "name": "Disk server",
+        "body": "A server whose disks slide in and out from the front. Good for keeping data."
+      },
+      "tower": {
+        "name": "Desktop server",
+        "body": "It looks like an ordinary PC but works as a server. Most of our servers are this kind."
+      }
+    }
   }
 }

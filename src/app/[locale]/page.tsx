@@ -6,6 +6,7 @@ import { AuthDemo } from "@/components/auth-demo";
 import { HeroImage } from "@/components/hero-image";
 import { MemberPhoto } from "@/components/member-photo";
 import { ProjectCard } from "@/components/project-card";
+import { RackViewer } from "@/components/rack-viewer";
 import members from "@/content/members.json";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -26,7 +27,8 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations("home");
   const d = await getTranslations("demo");
   const nav = await getTranslations("nav");
-  const { demo } = await getMessages();
+  const r = await getTranslations("rack");
+  const { demo, rack } = await getMessages();
   const more =
     "inline-flex items-center gap-1.5 py-2 font-semibold text-cyan underline-offset-4 hover:underline";
 
@@ -70,6 +72,16 @@ export default async function HomePage({ params }: Props) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="gutter section-y border-edge border-t">
+        <h2 className="h-section">{r("title")}</h2>
+        <p className="mt-4 max-w-2xl text-lg text-soft leading-relaxed">{r("lead")}</p>
+        <div className="mt-6 lg:mt-4">
+          <NextIntlClientProvider messages={{ rack }}>
+            <RackViewer />
+          </NextIntlClientProvider>
+        </div>
       </section>
 
       <section className="gutter section-y border-edge border-t">

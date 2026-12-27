@@ -92,6 +92,14 @@
   padding-block: clamp(3.5rem, 2rem + 5vw, 7rem);
 }
 
+/* 3D 화면이 바탕과 자연스럽게 이어지도록 가장자리를 흐립니다. */
+@utility edge-fade {
+  mask-image:
+    linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 92%, transparent);
+  mask-composite: intersect;
+}
+
 @utility btn {
   display: inline-flex;
   min-height: 3rem;

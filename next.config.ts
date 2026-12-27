@@ -11,7 +11,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://github.com https://avatars.githubusercontent.com",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  // blob:은 3D 모델 안에 든 그림을 풀 때 씁니다.
+  `connect-src 'self' blob:${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -24,6 +25,8 @@ const nextConfig: NextConfig = {
   // 한국어 주소는 /ko 없이 쓰므로, 브라우저가 "/research"를 "/[locale]"로 잘못 짐작해
   // 미리 불러오기를 끝없이 반복합니다. 짐작하는 기능을 끕니다. (Next.js 16.5.3에서 확인)
   experimental: { optimisticRouting: false },
+  // 3D 모델은 주소로 불러옵니다.
+  turbopack: { rules: { "*.glb": { type: "asset" } } },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 80] },
   async headers() {
     return [

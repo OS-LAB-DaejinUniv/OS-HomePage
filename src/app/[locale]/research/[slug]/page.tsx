@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DepthLayer } from "@/components/depth-layer";
 import { Dot } from "@/components/dot";
 import { Markdown } from "@/components/markdown";
 import { Link } from "@/i18n/navigation";
@@ -54,13 +55,16 @@ export default async function ProjectPage({ params }: Props) {
             </h1>
             <p className="mt-4 text-soft text-xl leading-relaxed">{project.tagline[locale]}</p>
           </div>
-          <Image
-            src={project.cover}
-            alt=""
-            preload
-            sizes="(min-width: 1312px) 46rem, (min-width: 1024px) 54vw, 92vw"
-            className="aspect-[8/5] w-full rounded-lg object-cover"
-          />
+          <div className="relative overflow-hidden rounded-lg">
+            <Image
+              src={project.cover}
+              alt=""
+              preload
+              sizes="(min-width: 1312px) 46rem, (min-width: 1024px) 54vw, 92vw"
+              className="aspect-[8/5] w-full object-cover"
+            />
+            <DepthLayer depth={project.depth.src} />
+          </div>
         </div>
       </header>
 

@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import logo from "@/assets/brand/logo.png";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import poster from "@/assets/models/card-poster.webp";
+import type { CardPhase } from "@/three/card-scene";
+import { useScene } from "./use-scene";
 
 // FIPS-197 부록 C.1의 공개 테스트 벡터. 첫 화면과 Web Crypto가 없는 환경(HTTP)에서 씁니다.
 const EXAMPLE = {
@@ -11,7 +13,8 @@ const EXAMPLE = {
   response: "69c4e0d86a7b0430d8cdb78070b4c55a",
 };
 const DONE = 4;
-const STEP_MS = 850;
+const STEP_MS = 1100;
+const PHASES: CardPhase[] = ["ask", "think", "reply", "done", "done"];
 
 const toHex = (bytes: Uint8Array) =>
   Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
@@ -52,8 +55,19 @@ export function AuthDemo({ children }: { children: ReactNode }) {
   // 처음에는 완료된 상태를 보여 주어 JS 없이도 내용을 읽을 수 있습니다.
   const [step, setStep] = useState(DONE);
   const [touched, setTouched] = useState(false);
-  const card = useRef<HTMLButtonElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const tapRef = useRef(() => {});
   const running = step < DONE;
+  const phase = touched ? PHASES[step] : "idle";
+
+  const { ready, scene } = useScene(host, async (el, onReady) => {
+    const { createCardScene } = await import("@/three/card-scene");
+    return createCardScene(el, { onTap: () => tapRef.current(), onReady });
+  });
+
+  useEffect(() => {
+    if (ready) scene.current?.setPhase(phase);
+  }, [ready, scene, phase]);
 
   useEffect(() => {
     if (step >= DONE) return;
@@ -69,17 +83,9 @@ export function AuthDemo({ children }: { children: ReactNode }) {
     setStep(matchMedia("(prefers-reduced-motion: reduce)").matches ? DONE : 0);
   }
 
-  function tilt(e: PointerEvent<HTMLButtonElement>) {
-    if (e.pointerType !== "mouse" || !card.current) return;
-    const r = card.current.getBoundingClientRect();
-    card.current.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -10}deg`);
-    card.current.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
-  }
-
-  function resetTilt() {
-    card.current?.style.setProperty("--rx", "0deg");
-    card.current?.style.setProperty("--ry", "0deg");
-  }
+  useEffect(() => {
+    tapRef.current = tap;
+  });
 
   const steps = [
     { who: t("reader"), text: t("step1"), hex: data.challenge },
@@ -89,39 +95,26 @@ export function AuthDemo({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <div className="grid gap-12 md:grid-cols-[1fr_auto] md:gap-x-12 md:gap-y-14 lg:gap-x-24">
+    <div className="grid gap-12 md:grid-cols-[1fr_auto] md:gap-x-12 md:gap-y-14 lg:gap-x-16">
       <div>{children}</div>
-      <div className="mx-auto flex flex-col items-center gap-6 self-center md:col-start-2 md:row-span-2 md:row-start-1 lg:pr-12">
-        <button
-          ref={card}
-          type="button"
-          onClick={tap}
-          onPointerMove={tilt}
-          onPointerLeave={resetTilt}
-          aria-label={t("tap")}
-          aria-disabled={running}
-          className={`relative flex aspect-[54/86] w-60 flex-col rounded-2xl bg-white p-6 text-left shadow-[0_24px_48px_-20px_rgb(0_101_163/0.45)] transition-transform duration-200 lg:w-80 lg:p-7 ${running ? "scale-[0.97]" : "cursor-pointer"}`}
-          style={{
-            transform: "perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))",
-          }}
+      <div className="mx-auto flex w-full max-w-[25rem] flex-col items-center self-center md:col-start-2 md:row-span-2 md:row-start-1 md:w-[19rem] md:max-w-none lg:w-[27rem]">
+        <div
+          ref={host}
+          role="img"
+          aria-label={t("cardAlt")}
+          className="edge-fade relative -my-6 aspect-[4/5] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
         >
-          <svg
-            viewBox="0 0 44 34"
-            aria-hidden="true"
-            className="mx-auto mt-4 w-12 lg:w-14"
-            fill="none"
-            stroke="#8a6414"
-            strokeWidth="1"
-          >
-            <rect x="0.5" y="0.5" width="43" height="33" rx="5" fill="#ecc45e" />
-            <path d="M0 11h14M0 23h14M30 11h14M30 23h14M14 0v34M30 0v34M14 17h16" />
-          </svg>
-          <span className="mt-auto block text-muted text-xs">{t("cardName")}</span>
-          <span className="block font-semibold text-lg">{t("cardGuest")}</span>
-          <span className="mt-3 block text-muted text-xs">{t("cardPlace")}</span>
-          <span className="block font-semibold">{t("cardPlaceValue")}</span>
-          <Image src={logo} alt="" sizes="110px" className="mt-8 h-6 w-auto self-start" />
-        </button>
+          <Image
+            src={poster}
+            alt=""
+            draggable={false}
+            sizes="(min-width: 1024px) 27rem, (min-width: 768px) 19rem, 25rem"
+            className={`absolute inset-0 size-full object-contain ${ready ? "invisible" : ""}`}
+          />
+        </div>
+        <p className={`relative mb-4 text-muted text-sm ${ready ? "" : "invisible"}`}>
+          {t("hint")}
+        </p>
         <button
           type="button"
           onClick={tap}
