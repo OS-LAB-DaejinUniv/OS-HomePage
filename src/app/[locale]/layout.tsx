@@ -68,7 +68,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             </main>
             <Footer />
           </div>
-          <div aria-hidden className="rail col-start-3 row-start-1" />
+          <div aria-hidden className="rail md:loom col-start-3 row-start-1" />
         </NextIntlClientProvider>
       </body>
     </html>

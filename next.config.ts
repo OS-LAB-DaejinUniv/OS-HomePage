@@ -21,6 +21,9 @@ const csp = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // 한국어 주소는 /ko 없이 쓰므로, 브라우저가 "/research"를 "/[locale]"로 잘못 짐작해
+  // 미리 불러오기를 끝없이 반복합니다. 짐작하는 기능을 끕니다. (Next.js 16.5.3에서 확인)
+  experimental: { optimisticRouting: false },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [

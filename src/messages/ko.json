@@ -38,8 +38,9 @@
     "projectsAll": "프로젝트 {count}개 모두 보기",
     "contactTitle": "연구실이 궁금하다면",
     "contactBody": "이공학관 다동 A9-4131로 찾아오거나 메일을 보내 주세요.",
-    "projectsLabel": "대표 프로젝트",
-    "membersAll": "구성원 소개 보기"
+    "membersAll": "구성원 소개 보기",
+    "projectsTitle": "우리가 만든 것을 서버 랙에 꽂았습니다",
+    "projectsLead": "서버 랙은 서버와 네트워크 장비를 층층이 꽂아 두는 틀입니다. 아래 장비 하나가 프로젝트 하나이고, 누르면 열립니다."
   },
   "demo": {
     "title": "카드 한 장으로 증명하는 방법",
@@ -104,5 +105,14 @@
     "title": "페이지를 찾을 수 없습니다",
     "body": "주소가 바뀌었거나 없는 페이지입니다.",
     "home": "홈으로 가기"
+  },
+  "rack": {
+    "alt": "서버와 네트워크 장비가 층층이 꽂힌 서버 랙",
+    "switch": "스위치",
+    "switchBody": "서버끼리 이어 줘요",
+    "server": "서버",
+    "serverBody": "늘 켜 두는 컴퓨터예요",
+    "disk": "디스크",
+    "diskBody": "자료를 저장해요"
   }
 }

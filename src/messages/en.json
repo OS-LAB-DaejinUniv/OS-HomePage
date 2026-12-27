@@ -38,8 +38,9 @@
     "projectsAll": "See all {count} projects",
     "contactTitle": "Curious about the lab?",
     "contactBody": "Visit us at A9-4131, Science and Engineering Building, or send us an email.",
-    "projectsLabel": "Main projects",
-    "membersAll": "Meet the members"
+    "membersAll": "Meet the members",
+    "projectsTitle": "What we built, mounted in a rack",
+    "projectsLead": "A server rack is a frame that holds servers and network gear in layers. Each unit below is one project. Select it to open it."
   },
   "demo": {
     "title": "How one card proves who you are",
@@ -104,5 +105,14 @@
     "title": "Page not found",
     "body": "The address has changed or the page does not exist.",
     "home": "Go to home"
+  },
+  "rack": {
+    "alt": "A server rack holding servers and network equipment in layers",
+    "switch": "Switch",
+    "switchBody": "Links the servers",
+    "server": "Servers",
+    "serverBody": "Always-on computers",
+    "disk": "Disks",
+    "diskBody": "Store the data"
   }
 }

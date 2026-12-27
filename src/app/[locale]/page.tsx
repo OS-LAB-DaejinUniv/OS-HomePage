@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthDemo } from "@/components/auth-demo";
 import { Port } from "@/components/port";
+import { RackPicture } from "@/components/rack-picture";
 import { Unit } from "@/components/unit";
 import members from "@/content/members.json";
 import { Link } from "@/i18n/navigation";
@@ -34,12 +35,19 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <section className="plate grid gap-x-16 gap-y-6 py-11 md:pt-16 md:pb-14 xl:grid-cols-[1.9fr_1fr] xl:items-end">
-        <h1 className="h-display whitespace-pre-line">{t("title")}</h1>
-        <p className="max-w-xl text-lg text-soft leading-relaxed">{t("lead")}</p>
+      <section className="plate grid gap-x-12 gap-y-10 overflow-hidden py-11 md:py-14 lg:grid-cols-[1fr_minmax(0,36rem)] lg:items-center">
+        <div>
+          <h1 className="h-display whitespace-pre-line">{t("title")}</h1>
+          <p className="mt-6 max-w-xl text-lg text-soft leading-relaxed">{t("lead")}</p>
+        </div>
+        <RackPicture />
       </section>
 
-      <section aria-label={t("projectsLabel")} className="flex flex-col gap-[5px]">
+      <section className="flex flex-col gap-[5px]">
+        <div className="plate py-9 md:py-11">
+          <h2 className="h-section">{t("projectsTitle")}</h2>
+          <p className="mt-3 max-w-3xl text-lg text-soft leading-relaxed">{t("projectsLead")}</p>
+        </div>
         {featuredProjects.map((p) => (
           <Unit key={p.slug} project={p} locale={locale} open={p.slug === openSlug} />
         ))}

@@ -5,13 +5,16 @@ import type { Locale } from "@/i18n/routing";
 import type { Project } from "@/lib/research";
 import { Face } from "./faces";
 
-/** 장비를 랙에 고정하는 나사 두 개 */
+/** 장비를 랙에 고정하는 나사와, 당겨서 꺼내는 손잡이 */
 export function Screws() {
   const screw = "size-3.5 rounded-full border-3 border-[#7d8a91] bg-base";
   return (
-    <span aria-hidden className="hidden flex-col justify-between self-stretch py-1.5 lg:flex">
-      <span className={screw} />
-      <span className={screw} />
+    <span aria-hidden className="hidden gap-3.5 self-stretch py-1.5 lg:flex">
+      <span className="flex flex-col justify-between">
+        <span className={screw} />
+        <span className={screw} />
+      </span>
+      <span className="my-1 w-3 rounded-full border border-[#07090a] bg-linear-to-r from-[#d3dce1] to-[#74828a]" />
     </span>
   );
 }
@@ -19,7 +22,10 @@ export function Screws() {
 /** 장식용 표시등. 개발 중인 프로젝트만 노란색입니다. */
 export function Led({ inProgress }: { inProgress: boolean }) {
   return (
-    <span aria-hidden className={`size-2.5 rounded-full ${inProgress ? "bg-dot" : "bg-ok"}`} />
+    <span
+      aria-hidden
+      className={`blink size-2.5 rounded-full ${inProgress ? "bg-dot" : "bg-ok"}`}
+    />
   );
 }
 
