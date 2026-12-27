@@ -1,2 +1,14 @@
+# dependencies
 node_modules/
-readme.md
+
+# build
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets
+.env*
+!.env.example
+
+.DS_Store

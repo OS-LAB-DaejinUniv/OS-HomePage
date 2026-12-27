@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "OS Lab | Operating Systems Lab, Daejin University",
+    "description": "The Operating Systems Lab at Daejin University. We build servers, run them, and keep them secure.",
+    "professor": "Advisor",
+    "research": "Projects",
+    "members": "Members"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "OS Lab home",
+    "research": "Projects",
+    "members": "Members",
+    "professor": "Advisor",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "home": {
+    "title": "We run servers\nand build our tools",
+    "lead": "OS Lab is the operating systems lab at Daejin University. Our members build and run everything from server software to devices like card readers and wall pads.",
+    "activitiesTitle": "Three ways we learn on real equipment",
+    "activities": {
+      "server": {
+        "title": "Server practice",
+        "body": "We take real servers apart and put them back together to learn how the hardware works, then operate them on professional network equipment."
+      },
+      "security": {
+        "title": "Security management",
+        "body": "From access control and encryption to intrusion detection and firewalls, we rehearse attack scenarios in virtual environments and practise responding to them."
+      },
+      "personal": {
+        "title": "Personal practice",
+        "body": "Everyone gets their own setup with a practice PC and lab servers. On shared servers we run projects together and give each other feedback."
+      }
+    },
+    "projectsAll": "See all {count} projects",
+    "contactTitle": "Curious about the lab?",
+    "contactBody": "Visit us at A9-4131, Science and Engineering Building, or send us an email.",
+    "membersAll": "Meet the members",
+    "projectsTitle": "Built because we needed it"
+  },
+  "demo": {
+    "title": "How one card proves who you are",
+    "lead": "OSLabID is the smart card our members carry. It uses AES-128 to prove it is genuine without ever sending its secret key. Tap the card to watch it happen.",
+    "tap": "Tap the card",
+    "again": "Tap again",
+    "running": "Authenticating",
+    "reader": "Reader",
+    "card": "Card",
+    "step1": "Creates a random challenge and sends it to the card",
+    "step2": "Encrypts the challenge with the secret key inside the card",
+    "step3": "Returns the encrypted response to the reader",
+    "step4": "Compares it with its own result from the same key",
+    "match": "Match, authenticated",
+    "keyStays": "The secret key never leaves the card",
+    "note": "This demo runs real AES-128 in your browser. It does not use the keys of actual lab cards.",
+    "more": "Read about OSLabID",
+    "hint": "Drag to turn the card, tap to use it",
+    "cardAlt": "An OSLabID card floating in front of a card reader"
+  },
+  "research": {
+    "title": "Projects",
+    "lead": "Server tools, sign-in systems, smart cards and wall pads, all designed and built in the lab.",
+    "back": "Projects",
+    "repo": "View on GitHub",
+    "campusDocs": "API docs (campus network only)",
+    "next": "Next project"
+  },
+  "members": {
+    "title": "Members",
+    "lead": "Networks, security, web, data. Different interests, same rack.",
+    "interests": "Interests",
+    "github": "{name} on GitHub",
+    "email": "Email {name}"
+  },
+  "professor": {
+    "title": "Advisor",
+    "major": "Major",
+    "areas": "Research areas",
+    "societies": "Societies",
+    "education": "Education",
+    "office": "Office",
+    "email": "Email",
+    "sections": "Record sections"
+  },
+  "footer": {
+    "affiliation": "Operating Systems Lab, Daejin University",
+    "address": "A9-4131, Science and Engineering Building, Daejin University",
+    "contact": "Contact",
+    "membersOnly": "Members only",
+    "intranet": "Intranet",
+    "attendance": "Attendance",
+    "printing": "Online printing",
+    "computing": "Computing cloud",
+    "cloud": "Cloud",
+    "aiChat": "AI chat",
+    "renderNote": "Equipment images are 3D renderings modeled on our lab gear."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address has changed or the page does not exist.",
+    "home": "Go to home"
+  },
+  "rack": {
+    "title": "Turn the rack around",
+    "lead": "Our lab gear, rebuilt in 3D. Drag to rotate it and select a device to see what it does.",
+    "alt": "A rack of network gear and servers with a desktop server beside it",
+    "items": {
+      "kvm": {
+        "name": "KVM switch",
+        "body": "Controls several servers in turn with one monitor and keyboard."
+      },
+      "switch": {
+        "name": "Network switch",
+        "body": "Brings the cables from servers and PCs together so they can talk to each other."
+      },
+      "patch": {
+        "name": "Patch panel",
+        "body": "Sorts cables coming from different places into numbered sockets."
+      },
+      "board": {
+        "name": "Embedded boards",
+        "body": "A Raspberry Pi and an Arduino. They are the brains of devices we build, such as the wall pad."
+      },
+      "server": {
+        "name": "Rack server",
+        "body": "A flat computer that runs programs around the clock. They stack in the rack."
+      },
+      "storage": {
+        "name": "Disk server",
+        "body": "A server whose disks slide in and out from the front. Good for keeping data."
+      },
+      "tower": {
+        "name": "Desktop server",
+        "body": "It looks like an ordinary PC but works as a server. Most of our servers are this kind."
+      }
+    }
+  }
+}

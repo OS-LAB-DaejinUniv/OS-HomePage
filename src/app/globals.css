@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css";
+
+/* 강조색은 OS Lab 로고에서 가져왔습니다. */
+@theme {
+  --font-sans:
+    "Wanted Sans Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --color-ink: #1d2226;
+  --color-muted: #55606a;
+  --color-line: #dce3e8;
+  --color-mist: #eff6fa;
+  --color-cyan: #35c6e0;
+  --color-blue: #058edc;
+  --color-blue-deep: #0065a3;
+  --color-dot: #ffc32e;
+  /* 바탕, 경계선, 어두운 면 위의 글자, 밝은 면 */
+  --color-base: #0b0e10;
+  --color-edge: #2a3237;
+  --color-snow: #eef3f5;
+  --color-soft: #b4c0c6;
+  --color-paper: #f5f7f8;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-base font-sans text-snow antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-blue-deep);
+    color: white;
+  }
+}
+
+/* 본문 폭을 82rem으로 맞추는 좌우 여백. 배경은 화면 끝까지 이어집니다. */
+@utility gutter {
+  padding-inline: max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 82rem) / 2));
+}
+
+/* 긴 글과 도표를 두는 밝은 면 */
+@utility paper {
+  @apply gutter;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light;
+  & :focus-visible {
+    outline-color: var(--color-blue-deep);
+  }
+}
+
+@utility h-display {
+  font-size: clamp(2.375rem, 1.6rem + 2.9vw, 4.25rem);
+  line-height: 1.14;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+@utility h-page {
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+@utility h-section {
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 2rem + 5vw, 7rem);
+}
+
+/* 3D 화면이 바탕과 자연스럽게 이어지도록 가장자리를 흐립니다. */
+@utility edge-fade {
+  mask-image:
+    linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+    linear-gradient(to bottom, transparent, black 6%, black 92%, transparent);
+  mask-composite: intersect;
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding: 0.625rem 1.5rem;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+@utility text-link {
+  color: var(--color-blue-deep);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* 맨 위에서는 첫 화면 사진이 비치고, 내리면 어두워지는 헤더 */
+.header-bar {
+  background: rgb(11 14 16 / 0.92);
+  backdrop-filter: blur(12px);
+  @supports (animation-timeline: scroll()) {
+    animation: header-bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 8rem;
+  }
+}
+@keyframes header-bar {
+  from {
+    background: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+/* 프로젝트 상세 글 (Markdown) */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+
+  & > * + * {
+    margin-top: 1.1em;
+  }
+  & h2 {
+    margin-top: 2.2em;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  & h3 {
+    margin-top: 1.8em;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & li::marker {
+    color: var(--color-blue);
+    font-weight: 600;
+  }
+  & a {
+    color: var(--color-blue-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  & code {
+    border-radius: 4px;
+    background: #dfe8ed;
+    padding: 0.15em 0.4em;
+    font-size: 0.9em;
+  }
+  & pre {
+    overflow-x: auto;
+    border-radius: 8px;
+    background: #dfe8ed;
+    padding: 1.25rem;
+    line-height: 1.6;
+  }
+  & pre code {
+    background: none;
+    padding: 0;
+  }
+  & table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  & th,
+  & td {
+    border-bottom: 1px solid #cbd6dc;
+    padding: 0.6em 1em 0.6em 0;
+    text-align: left;
+    /* 좁은 화면에서 단어 중간을 끊는 대신 표를 옆으로 넘깁니다. */
+    overflow-wrap: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: 모션 줄이기 설정이 항상 우선해야 합니다. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 위와 같습니다. */
+    transition: none !important;
+  }
+}
