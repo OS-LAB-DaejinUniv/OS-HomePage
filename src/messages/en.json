@@ -39,8 +39,7 @@
     "contactTitle": "Curious about the lab?",
     "contactBody": "Visit us at A9-4131, Science and Engineering Building, or send us an email.",
     "membersAll": "Meet the members",
-    "projectsTitle": "What we built, mounted in a rack",
-    "projectsLead": "A server rack is a frame that holds servers and network gear in layers. Each unit below is one project. Select it to open it."
+    "projectsTitle": "Built because we needed it"
   },
   "demo": {
     "title": "How one card proves who you are",
@@ -65,12 +64,11 @@
   },
   "research": {
     "title": "Projects",
-    "lead": "Server tools, sign-in systems, smart cards and wall pads, all designed and built in the lab. Select a unit to open it.",
+    "lead": "Server tools, sign-in systems, smart cards and wall pads, all designed and built in the lab.",
     "back": "Projects",
     "repo": "View on GitHub",
     "campusDocs": "API docs (campus network only)",
-    "next": "Next project",
-    "more": "More about {name}"
+    "next": "Next project"
   },
   "members": {
     "title": "Members",
@@ -99,20 +97,12 @@
     "printing": "Online printing",
     "computing": "Computing cloud",
     "cloud": "Cloud",
-    "aiChat": "AI chat"
+    "aiChat": "AI chat",
+    "renderNote": "Equipment images are 3D renderings."
   },
   "notFound": {
     "title": "Page not found",
     "body": "The address has changed or the page does not exist.",
     "home": "Go to home"
-  },
-  "rack": {
-    "alt": "A server rack holding servers and network equipment in layers",
-    "switch": "Switch",
-    "switchBody": "Links the servers",
-    "server": "Servers",
-    "serverBody": "Always-on computers",
-    "disk": "Disks",
-    "diskBody": "Store the data"
   }
 }

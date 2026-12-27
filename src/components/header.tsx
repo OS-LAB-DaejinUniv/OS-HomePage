@@ -37,7 +37,7 @@ export function Header({ items, labels }: Props) {
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="plate sticky top-0 z-40 shadow-[0_5px_0_var(--color-base)]">
+    <header className="gutter sticky top-0 z-40 header-bar">
       <div className="flex h-16 items-center gap-4 md:h-20">
         <Link href="/" aria-label={labels.home} onClick={() => setOpen(false)} className="py-2">
           <Image src={logo} alt="" sizes="124px" preload className="h-6 w-auto md:h-7" />
@@ -50,7 +50,7 @@ export function Header({ items, labels }: Props) {
                 <Link
                   href={href}
                   aria-current={isCurrent(href) ? "page" : undefined}
-                  className="block rounded px-4 py-2.5 font-semibold text-soft hover:text-white aria-[current=page]:bg-base aria-[current=page]:text-white"
+                  className="block rounded px-4 py-2.5 font-semibold text-soft hover:text-white aria-[current=page]:text-cyan"
                 >
                   {label}
                 </Link>
@@ -59,7 +59,7 @@ export function Header({ items, labels }: Props) {
           </ul>
         </nav>
 
-        <fieldset className="ml-auto flex md:ml-2 md:border-edge md:border-l md:pl-4">
+        <fieldset className="ml-auto flex md:ml-2 md:pl-2">
           <legend className="sr-only">{labels.language}</legend>
           {languages.map((l) => (
             <Link
@@ -93,7 +93,7 @@ export function Header({ items, labels }: Props) {
         id="mobile-nav"
         aria-label={labels.nav}
         hidden={!open}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-edge border-t bg-plate md:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-edge border-t bg-base md:hidden"
       >
         <ul className="px-5 py-4">
           {items.map(({ href, label }) => (

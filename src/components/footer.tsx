@@ -13,32 +13,16 @@ const memberLinks = [
   ["aiChat", "https://chat.colio.net"],
 ] as const;
 
-/** 랙 맨 아래에 다는 멀티탭 */
-function Outlets() {
-  return (
-    <svg viewBox="0 0 332 56" aria-hidden="true" className="mt-8 hidden w-56 md:block">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <g key={i} transform={`translate(${i * 69})`}>
-          <circle cx="28" cy="28" r="28" fill="#0a0d0f" />
-          <circle cx="18" cy="28" r="4" fill="#47535a" />
-          <circle cx="38" cy="28" r="4" fill="#47535a" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 export async function Footer() {
   const t = await getTranslations("footer");
   const link = "inline-block py-1.5 text-soft hover:text-white hover:underline underline-offset-4";
 
   return (
-    <footer className="plate">
+    <footer className="gutter border-edge border-t">
       <div className="grid gap-12 py-14 md:grid-cols-[1.2fr_1fr_1.2fr] md:py-20">
         <div>
           <Image src={logo} alt="OS Lab" sizes="140px" className="h-8 w-auto" />
           <p className="mt-5 text-soft">{t("affiliation")}</p>
-          <Outlets />
         </div>
         <div>
           <h2 className="font-semibold">{t("contact")}</h2>
@@ -65,9 +49,10 @@ export async function Footer() {
           </ul>
         </div>
       </div>
-      <p className="pb-10 text-sm text-soft">
-        © {new Date().getFullYear()} OS Lab, Daejin University
-      </p>
+      <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 pb-10 text-sm text-soft">
+        <p>© {new Date().getFullYear()} OS Lab, Daejin University</p>
+        <p>{t("renderNote")}</p>
+      </div>
     </footer>
   );
 }

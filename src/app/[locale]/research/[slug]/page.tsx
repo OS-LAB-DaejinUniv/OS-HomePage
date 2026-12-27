@@ -4,9 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Dot } from "@/components/dot";
-import { Face } from "@/components/faces";
 import { Markdown } from "@/components/markdown";
-import { Parts, Screws } from "@/components/unit";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getProject, projects, readProjectBody } from "@/lib/research";
@@ -40,34 +38,45 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
-    <article className="flex flex-1 flex-col gap-[5px]">
-      <header className="border-edge border-t bg-unit">
-        <div className="px-[clamp(1.25rem,3.4vw,3rem)] pt-4 pb-10 md:pt-6 md:pb-12">
-          <Link
-            href="/research"
-            className="-ml-1 inline-flex items-center gap-1.5 py-2.5 font-medium text-soft hover:text-white"
-          >
-            <ArrowLeft aria-hidden size={18} /> {t("back")}
-          </Link>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
-            <div>
-              <h1 className="h-page">
-                {project.name[locale]}
-                <Dot />
-              </h1>
-              <p className="mt-3 text-soft text-xl">{project.tagline[locale]}</p>
-            </div>
-            <Face slug={slug} />
+    <article className="flex flex-1 flex-col">
+      <header className="gutter pt-4 pb-10 md:pt-8 md:pb-14">
+        <Link
+          href="/research"
+          className="-ml-1 inline-flex items-center gap-1.5 py-2.5 font-medium text-soft hover:text-white"
+        >
+          <ArrowLeft aria-hidden size={18} /> {t("back")}
+        </Link>
+        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
+          <div>
+            <h1 className="h-page">
+              {project.name[locale]}
+              <Dot />
+            </h1>
+            <p className="mt-4 text-soft text-xl leading-relaxed">{project.tagline[locale]}</p>
           </div>
+          <Image
+            src={project.cover}
+            alt=""
+            preload
+            sizes="(min-width: 1312px) 46rem, (min-width: 1024px) 54vw, 92vw"
+            className="aspect-[8/5] w-full rounded-lg object-cover"
+          />
         </div>
       </header>
 
-      <div className="tray mx-2.5 -mt-[5px] flex-1 py-12 lg:mx-5 lg:py-16">
+      <div className="paper flex-1 py-14 lg:py-20">
         <div className="mx-auto max-w-3xl">
           <p className="font-medium text-xl leading-relaxed">{project.summary[locale]}</p>
-          <div className="mt-8">
-            <Parts project={project} locale={locale} />
-          </div>
+          {project.parts.length > 0 && (
+            <dl className="mt-8 flex flex-wrap gap-x-11 gap-y-4">
+              {project.parts.map(({ label, value }) => (
+                <div key={value}>
+                  <dt className="font-semibold text-[0.9375rem] text-muted">{label[locale]}</dt>
+                  <dd className="font-semibold">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {project.link && (
             <a
               href={project.link}
@@ -96,17 +105,21 @@ export default async function ProjectPage({ params }: Props) {
       {next !== project && (
         <Link
           href={`/research/${next.slug}`}
-          className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 border-edge border-t bg-unit px-5 py-5 hover:bg-[#2e383e] focus-visible:outline-offset-[-3px] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.15fr)_auto]"
+          className="gutter flex items-center gap-6 py-8 hover:text-cyan focus-visible:outline-offset-[-3px] md:gap-8 md:py-12"
         >
-          <Screws />
-          <span>
+          <Image
+            src={next.cover}
+            alt=""
+            sizes="224px"
+            className="aspect-[8/5] w-28 rounded object-cover md:w-56"
+          />
+          <span className="flex-1">
             <span className="block text-soft">{t("next")}</span>
-            <span className="block font-bold text-2xl tracking-tight">{next.name[locale]}</span>
+            <span className="block font-bold text-2xl tracking-tight md:text-3xl">
+              {next.name[locale]}
+            </span>
           </span>
-          <span className="hidden lg:block">
-            <Face slug={next.slug} />
-          </span>
-          <ArrowRight aria-hidden className="text-soft" />
+          <ArrowRight aria-hidden />
         </Link>
       )}
     </article>

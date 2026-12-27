@@ -32,13 +32,13 @@ export default async function ProfessorPage({ params }: Props) {
 
   return (
     <>
-      <section className="plate grid gap-10 py-12 md:grid-cols-[16rem_1fr] md:gap-14 md:py-16 lg:grid-cols-[18rem_1fr] lg:gap-20">
+      <section className="gutter grid gap-10 py-12 md:grid-cols-[16rem_1fr] md:gap-14 md:py-16 lg:grid-cols-[18rem_1fr] lg:gap-20">
         <Image
           src={photo}
           alt={professor.name[locale]}
           preload
           sizes="(min-width: 1024px) 20rem, 16rem"
-          className="aspect-[9/10] w-52 self-start object-cover md:w-full"
+          className="aspect-[9/10] w-52 self-start rounded-lg object-cover md:w-full"
         />
         <div>
           <h1 className="h-page">
@@ -77,7 +77,7 @@ export default async function ProfessorPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="tray mx-2.5 -mt-[5px] grid flex-1 gap-12 py-12 md:py-16 lg:mx-5 lg:grid-cols-[17rem_1fr] lg:gap-20">
+      <div className="paper grid flex-1 gap-12 py-14 md:py-20 lg:grid-cols-[17rem_1fr] lg:gap-20">
         <nav aria-label={t("sections")} className="hidden lg:block">
           <ul className="sticky top-28">
             {professor.sections.map((s) => (

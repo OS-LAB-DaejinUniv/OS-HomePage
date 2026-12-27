@@ -11,7 +11,7 @@ import "../globals.css";
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
-export const viewport: Viewport = { themeColor: "#20272b" };
+export const viewport: Viewport = { themeColor: "#0b0e10" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -38,7 +38,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale}>
-      <body className="mx-auto grid min-h-dvh max-w-[100rem] grid-cols-[1.125rem_minmax(0,1fr)_1.125rem] md:grid-cols-[3.25rem_minmax(0,1fr)_3.25rem]">
+      <body className="flex min-h-dvh flex-col">
         {/* 번역 문구는 필요한 컴포넌트에만 넘겨 클라이언트로 보내는 양을 줄입니다. */}
         <NextIntlClientProvider messages={null}>
           <a
@@ -47,28 +47,24 @@ export default async function LocaleLayout({ children, params }: Props) {
           >
             {t("skip")}
           </a>
-          <div aria-hidden className="rail col-start-1 row-start-1" />
-          <div className="col-start-2 row-start-1 flex min-w-0 flex-col gap-[5px] py-[5px]">
-            <Header
-              labels={{
-                home: t("home"),
-                nav: t("label"),
-                language: t("language"),
-                open: t("menuOpen"),
-                close: t("menuClose"),
-              }}
-              items={[
-                { href: "/research", label: t("research") },
-                { href: "/members", label: t("members") },
-                { href: "/professor", label: t("professor") },
-              ]}
-            />
-            <main id="main" className="flex flex-1 flex-col gap-[5px]">
-              {children}
-            </main>
-            <Footer />
-          </div>
-          <div aria-hidden className="rail md:loom col-start-3 row-start-1" />
+          <Header
+            labels={{
+              home: t("home"),
+              nav: t("label"),
+              language: t("language"),
+              open: t("menuOpen"),
+              close: t("menuClose"),
+            }}
+            items={[
+              { href: "/research", label: t("research") },
+              { href: "/members", label: t("members") },
+              { href: "/professor", label: t("professor") },
+            ]}
+          />
+          <main id="main" className="flex flex-1 flex-col">
+            {children}
+          </main>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
