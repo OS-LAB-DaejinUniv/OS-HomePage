@@ -37,7 +37,7 @@ export default async function HomePage({ params }: Props) {
         {/* 글자가 놓이는 쪽을 어둡게 */}
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-linear-to-t from-25% from-base via-55% via-base/55 to-80% to-base/0 lg:bg-linear-to-r lg:from-0% lg:from-base/95 lg:via-32% lg:via-base/65 lg:to-60%"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-25% from-base via-55% via-base/55 to-80% to-base/0 lg:bg-linear-to-r lg:from-0% lg:from-base/95 lg:via-48% lg:via-base/75 lg:to-85% xl:via-32% xl:via-base/65 xl:to-60%"
         />
         <div
           aria-hidden
